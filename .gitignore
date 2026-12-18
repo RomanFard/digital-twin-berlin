@@ -30,3 +30,6 @@ _to_delete/
 
 # Scratch SQL files (not part of the repo)
 sql_scratch/
+
+# Law library has its own git history
+law_library/
