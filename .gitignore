@@ -24,3 +24,9 @@ Saved/
 DerivedDataCache/
 Binaries/
 Build/
+
+# Files waiting for manual deletion
+_to_delete/
+
+# Scratch SQL files (not part of the repo)
+sql_scratch/
