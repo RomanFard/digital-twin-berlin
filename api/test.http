@@ -1,20 +1,47 @@
-### Health Check
-GET http://127.0.0.1:8001/health
-
-### Stats
-GET http://127.0.0.1:8001/api/stats
-
-### Active Zone Scene
-GET http://127.0.0.1:8001/api/zones/active/scene
-
-### AI Rule Explanation
+### Test 1: root_damage
 POST http://127.0.0.1:8001/api/rules/explain
 Content-Type: application/json
 
 {
-  "feature_id": "tree:test006",
-  "violation_type": "root_protection",
+  "feature_id": "tree:test012",
+  "violation_type": "root_damage",
   "species": "Linde",
-  "overlap_amount": 1.0,
-  "language": "de"
+  "language": "de",
+  "standard_section": "4.10"
+}
+
+### Test 2: soil_compaction
+POST http://127.0.0.1:8001/api/rules/explain
+Content-Type: application/json
+
+{
+  "feature_id": "tree:test013",
+  "violation_type": "soil_compaction",
+  "species": "Quercus robur",
+  "language": "de",
+  "standard_section": "4.10"
+}
+
+### Test 3: trenching
+POST http://127.0.0.1:8001/api/rules/explain
+Content-Type: application/json
+
+{
+  "feature_id": "00008100:000bfa9f",
+  "violation_type": "root_damage",
+  "species": "Spitz-Ahorn",
+  "language": "de",
+  "standard_section": "4.10"
+}
+### Test New Metrics
+POST http://127.0.0.1:8001/api/rules/explain
+Content-Type: application/json
+
+
+{
+  "feature_id": "00008100:000cca0d",
+  "violation_type": "root_damage",
+  "species": "Gemeine Rosskastanie",
+  "language": "de",
+  "skip_cache": true
 }

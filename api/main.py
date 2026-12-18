@@ -10,6 +10,8 @@ import routes_features
 import dashboard
 import routes_zones
 import routes_rules
+import routes_protection
+
 app = FastAPI(title="Trees Berlin API", version="2.0")
 
 app.add_middleware(
@@ -24,7 +26,7 @@ app.include_router(routes_features.router)
 app.include_router(dashboard.router)
 app.include_router(routes_zones.router)
 app.include_router(routes_rules.router)
-
+app.include_router(routes_protection.router)
 @app.get("/")
 def root():
     return {"message": "Trees Berlin API v2", "docs": "/docs"}

@@ -182,3 +182,53 @@ def get_features_in_polygon_query(polygon_wkt, type_codes=None, limit=1000, offs
     """
     params.extend([limit, offset])
     return query, params
+def get_tree_overlap_query():
+    """
+    محاسبه میزان همپوشانی دایره حفاظت درخت با ساختمان‌های اطراف.
+    پارامتر ورودی: tree_id (int)
+    خروجی: یک ستون به نام overlap_amount (float بین 0 تا 1)
+    """
+    return """
+        WITH tree_data AS (
+            -- 1. دریافت هندسه درخت و محیط تنه (stammumfg)
+            SELECT 
+                f.geom,
+                COALESCE(
+                    (SELECT a.attr_value::numeric 
+                     FROM feature_attributes a 
+                     WHERE a.feature_id = f.feature_id 
+                       AND a.attr_name = 'stammumfg' 
+                     LIMIT 1), 
+                    0
+                ) AS stammumfg
+            FROM features f
+            WHERE f.feature_id = %s
+        ),
+        protection_zone AS (
+            -- 2. محاسبه شعاع حفاظت و ساخت دایره
+            SELECT 
+                geom,
+                ST_Buffer(
+                    geom, 
+                    GREATEST((stammumfg * 1.5) / 100.0, 2.5), 
+                    32
+                ) AS buffer_geom
+            FROM tree_data
+        ),
+        overlap_calc AS (
+            -- 3. محاسبه مساحت تقاطع
+            SELECT 
+                ST_Area(pz.buffer_geom) AS tree_area,
+                COALESCE(SUM(ST_Area(ST_Intersection(pz.buffer_geom, b.geom))), 0) AS overlap_area
+            FROM protection_zone pz
+            LEFT JOIN buildings b ON ST_Intersects(pz.buffer_geom, b.geom)
+            GROUP BY pz.buffer_geom
+        )
+        -- 4. محاسبه نسبت (بین 0 و 1)
+        SELECT 
+            CASE 
+                WHEN tree_area > 0 THEN LEAST(overlap_area / tree_area, 1.0)
+                ELSE 0.0 
+            END AS overlap_amount
+        FROM overlap_calc;
+    """

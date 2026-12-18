@@ -1,5 +1,14 @@
 const API_BASE = window.location.origin;
 
+const THEME = {
+    ink: '#e8fff8',
+    grey: '#5f736e',
+    lightGrey: '#ffffff',
+    yellow: '#2ee6b6',
+    tree: '#2ee6b6',
+    select: '#ff5d6c'
+};
+
 // ============================================
 // Kreuzberg Study Area
 // ============================================
@@ -18,6 +27,7 @@ let allFeatures = [];
 let featureTypes = [];
 let currentMarker = null;
 let kreuzbergLayer = null;
+let routeLayer = null;
 
 // Zones
 let zones = [];
@@ -36,7 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initMap();
     checkHealth();
     loadLayers();
-    loadStats();
     bindUI();
 });
 
@@ -70,18 +79,18 @@ async function addKreuzbergBoundary() {
 
         kreuzbergLayer = L.geoJSON(kreuzbergFeature, {
             style: {
-                color: '#ff7800',
-                weight: 3,
-                opacity: 0.9,
-                fillColor: '#ff7800',
-                fillOpacity: 0.05,
-                dashArray: '8, 4'
+                color: THEME.ink,
+                weight: 2,
+                opacity: 1,
+                fillColor: THEME.lightGrey,
+                fillOpacity: 0.08,
+                dashArray: '4, 4'
             }
         }).addTo(map);
 
         kreuzbergLayer.bindPopup(
             '<div style="font-family:sans-serif;min-width:180px">' +
-            '<strong style="color:#ff7800;font-size:14px">Friedrichshain-Kreuzberg</strong><br>' +
+            '<strong style="color:#111;font-size:14px">Friedrichshain-Kreuzberg</strong><br>' +
             '<small>Berlin, Bezirk</small>' +
             '</div>'
         );
@@ -117,34 +126,7 @@ async function loadLayers() {
     }
 }
 
-async function loadStats() {
-    try {
-        const res = await fetch(API_BASE + '/api/stats');
-        const stats = await res.json();
-        renderStats(stats);
-    } catch (e) {
-        console.error('Failed to load stats', e);
-    }
-}
-
-async function loadBezirke() {
-    try {
-        const res = await fetch(API_BASE + '/api/stats/bezirk');
-        const data = await res.json();
-        const select = document.getElementById('filter-bezirk');
-        data.forEach(item => {
-            const opt = document.createElement('option');
-            opt.value = item.bezirk;
-            opt.textContent = item.bezirk + ' (' + item.count + ')';
-            select.appendChild(opt);
-        });
-    } catch (e) {
-        console.error('Failed to load bezirke', e);
-    }
-}
-
 async function loadFeaturesInStudyArea() {
-    // چک کن Zone فعال داری
     try {
         const res = await fetch(API_BASE + '/api/zones/active/scene');
         const data = await res.json();
@@ -162,7 +144,6 @@ async function loadFeaturesInStudyArea() {
         console.error('Failed to check active zone:', e);
     }
 
-    // Zone فعال نداریم → همه درختان داخل پلیگون Kreuzberg
     try {
         if (!kreuzbergLayer) {
             console.warn('Kreuzberg layer not loaded');
@@ -278,7 +259,7 @@ function renderLayers() {
         item.className = 'layer-item';
         item.innerHTML =
             '<input type="checkbox" id="layer-' + type.code + '" checked />' +
-            '<div class="layer-icon" style="background:' + type.color + '"></div>' +
+            '<div class="layer-icon" style="background:' + THEME.tree + '"></div>' +
             '<div class="layer-name">' + type.name_en + '</div>' +
             '<div class="layer-count" id="count-' + type.code + '">0</div>';
         container.appendChild(item);
@@ -290,47 +271,45 @@ function renderLayers() {
     });
 }
 
-function renderStats(stats) {
-    const container = document.getElementById('stats-list');
-    container.innerHTML = '';
-
-    stats.forEach(s => {
-        const item = document.createElement('div');
-        item.className = 'stat-item';
-        item.innerHTML =
-            '<span>' + s.type_code + '</span>' +
-            '<span class="stat-count">' + s.active.toLocaleString() + '</span>';
-        container.appendChild(item);
-    });
-}
-
+// تبدیل جدول به لیست کارت‌ها (مطابق طرح جدید)
 function renderFeatures(features) {
-    const tbody = document.getElementById('features-tbody');
-    tbody.innerHTML = '';
+    const list = document.getElementById('features-list');
+    list.innerHTML = '';
 
     if (features.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="loading">No features found</td></tr>';
+        list.innerHTML = '<div class="loading">No features found</div>';
         document.getElementById('table-count').textContent = '0 rows';
         return;
     }
 
+    const step = (icon, label, value, on) =>
+        '<div class="fc-step' + (on ? ' on' : '') + '"><span class="dot">' + icon + '</span><b>' + value + '</b><small>' + label + '</small></div>';
+
     features.forEach(f => {
         const attrs = f.attributes || {};
-        const tr = document.createElement('tr');
-        tr.innerHTML =
-            '<td>' + f.feature_id + '</td>' +
-            '<td><span style="color:' + f.color + '">●</span> ' + f.type_code + '</td>' +
-            '<td>' + f.lon.toFixed(6) + '</td>' +
-            '<td>' + f.lat.toFixed(6) + '</td>' +
-            '<td>' + (attrs.bezirk || '-') + '</td>' +
-            '<td>' + (attrs.art_dtsch || '-') + '</td>' +
-            '<td>' + (attrs.stammumfg || '-') + '</td>' +
-            '<td>' + (attrs.pflanzjahr || '-') + '</td>';
-        tr.addEventListener('click', () => {
+        const card = document.createElement('div');
+        card.className = 'feature-card';
+        card.innerHTML =
+            '<div class="fc-top">' +
+                '<span class="fc-id">' + f.feature_id + '</span>' +
+                '<span class="fc-meta"><small>PLANTED</small>' + (attrs.pflanzjahr || '-') + '</span>' +
+            '</div>' +
+            '<div class="fc-route">' +
+                '<div><small>SPECIES</small><b>' + (attrs.art_dtsch || '-') + '</b></div>' +
+                '<div class="fc-right"><small>BEZIRK</small><b>' + (attrs.bezirk || '-') + '</b></div>' +
+            '</div>' +
+            '<div class="fc-steps">' +
+                step('◉', 'TYPE', f.type_code, true) +
+                step('⌀', 'GIRTH', attrs.stammumfg ? attrs.stammumfg + ' cm' : '-', false) +
+                step('↕', 'HEIGHT', attrs.baumhoehe ? attrs.baumhoehe + ' m' : '-', false) +
+                step('✦', 'CROWN', attrs.kronedurch ? attrs.kronedurch + ' m' : '-', false) +
+            '</div>';
+        card.addEventListener('click', () => {
             map.setView([f.lat, f.lon], 18);
             openDetailPanel(f);
+            showTreePopup(f);
         });
-        tbody.appendChild(tr);
+        list.appendChild(card);
     });
 
     document.getElementById('table-count').textContent = features.length + ' rows';
@@ -347,25 +326,26 @@ function renderMap(features) {
     });
 
     Object.keys(grouped).forEach(typeCode => {
-        const type = featureTypes.find(t => t.code === typeCode);
         const items = grouped[typeCode];
-
         const layer = L.layerGroup();
+
         items.forEach(f => {
             const marker = L.circleMarker([f.lat, f.lon], {
-                radius: 5,
-                fillColor: type ? type.color : '#888',
+                radius: 3.5,
+                fillColor: THEME.tree,
                 color: '#fff',
-                weight: 1.5,
+                weight: 0.5,
                 fillOpacity: 0.9
             });
 
             marker.on('click', () => {
                 openDetailPanel(f);
+                showTreePopup(f);
                 if (currentMarker) {
-                    currentMarker.setStyle({ weight: 1.5, color: '#fff' });
+                    currentMarker.setStyle({ weight: 0.5, color: '#fff', fillColor: THEME.tree, radius: 3.5 });
                 }
-                marker.setStyle({ weight: 3, color: '#ffcc00' });
+                // انتخاب درخت با رنگ قرمز
+                marker.setStyle({ weight: 2, color: '#ffffff', fillColor: THEME.select, radius: 7 });
                 currentMarker = marker;
             });
 
@@ -380,11 +360,13 @@ function renderMap(features) {
 
         layer.addTo(map);
         layers[typeCode] = layer;
+        layer.eachLayer(m => m.bringToFront && m.bringToFront());
 
         const countEl = document.getElementById('count-' + typeCode);
         if (countEl) countEl.textContent = items.length.toLocaleString();
     });
 
+    drawRoute(features);
     document.getElementById('visible-count').textContent = features.length + ' features visible';
 }
 
@@ -409,7 +391,7 @@ function openDetailPanel(feature) {
     title.textContent = type ? type.name_en + ' Details' : 'Feature Details';
 
     const attrs = feature.attributes || {};
-    const typeColor = type ? type.color : '#888';
+    const typeColor = THEME.yellow;
 
     const mainTitle = attrs.art_dtsch || attrs.name || feature.feature_id;
     const subTitle = attrs.art_bot || '';
@@ -510,9 +492,157 @@ function openDetailPanel(feature) {
 function closeDetailPanel() {
     const panel = document.getElementById('detail-panel');
     panel.classList.remove('open');
+    map.closePopup(); // اضافه شده
     if (currentMarker) {
-        currentMarker.setStyle({ weight: 1.5, color: '#fff' });
+        currentMarker.setStyle({ weight: 0.5, color: '#fff', fillColor: THEME.tree, radius: 3.5 });
         currentMarker = null;
+    }
+}
+
+function drawRoute(features) {
+    if (routeLayer) {
+        map.removeLayer(routeLayer);
+        routeLayer = null;
+    }
+    if (!features || features.length < 2) return;
+
+    const pts = features.slice(0, 300).map(f => [f.lat, f.lon]);
+    const ordered = [pts.shift()];
+    while (pts.length) {
+        const last = ordered[ordered.length - 1];
+        let bestIndex = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < pts.length; i++) {
+            const dy = pts[i][0] - last[0];
+            const dx = pts[i][1] - last[1];
+            const d = dx * dx + dy * dy;
+            if (d < bestDist) {
+                bestDist = d;
+                bestIndex = i;
+            }
+        }
+        ordered.push(pts.splice(bestIndex, 1)[0]);
+    }
+
+    routeLayer = L.featureGroup([
+        L.polyline(ordered, {
+            color: THEME.tree,
+            weight: 7,
+            opacity: 0.18,
+            interactive: false,
+            className: 'route-glow'
+        }),
+        L.polyline(ordered, {
+            color: '#ffffff',
+            weight: 1.5,
+            opacity: 0.9,
+            dashArray: '2, 8',
+            interactive: false,
+            className: 'route-dash'
+        })
+    ]).addTo(map);
+    routeLayer.bringToBack();
+}
+
+function showTreePopup(f) {
+    const a = f.attributes || {};
+    const type = featureTypes.find(t => t.code === f.type_code);
+    const val = (v, unit) => v ? v + (unit || '') : '-';
+
+    let age = '-';
+    const year = parseInt(a.pflanzjahr);
+    if (!isNaN(year)) age = (2026 - year) + ' yrs';
+
+    const shortId = String(f.feature_id).split(':').pop();
+    const typeName = (type ? type.name_en : f.type_code).toUpperCase();
+
+    const html =
+        '<div class="tp-title"><i></i>' + (a.art_dtsch || f.feature_id) + '</div>' +
+        '<div class="tp-grid">' +
+            '<div><small>GIRTH</small><b>' + val(a.stammumfg, ' cm') + '</b></div>' +
+            '<div><small>HEIGHT</small><b>' + val(a.baumhoehe, ' m') + '</b></div>' +
+            '<div><small>CROWN</small><b>' + val(a.kronedurch, ' m') + '</b></div>' +
+            '<div><small>AGE</small><b>' + age + '</b></div>' +
+        '</div>' +
+        '<div class="tp-foot"><span>' + typeName + '</span><em>' + shortId + '</em></div>' +
+                '<div class="tp-protect" id="tp-protect" data-fid="' + f.feature_id + '">Protection: loading...</div>' +
+        '<button class="tp-source-btn" onclick="showSource(\'' + f.feature_id + '\', \'' + f.type_code + '\')">📜 DIN 18920 demo (root damage)';
+
+    L.popup({
+        className: 'tree-pop',
+        closeButton: false,
+        minWidth: 200,
+        offset: [0, -6],
+        autoPan: false
+    }).setLatLng([f.lat, f.lon]).setContent(html).openOn(map);
+        loadProtection(f.feature_id);
+}
+function loadProtection(featureId) {
+    fetch(API_BASE + '/api/protection/' + encodeURIComponent(featureId))
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(data => {
+            const el = document.getElementById('tp-protect');
+            if (!el || el.dataset.fid !== featureId) return;
+            const names = {
+                likely_protected: 'Likely protected',
+                likely_not_protected: 'Likely not protected',
+                unclear: 'Unclear'
+            };
+            el.textContent = (names[data.label] || data.label) + ': ' + data.reason;
+            el.title = data.caveat;
+                        const note = document.createElement('small');
+            note.className = 'tp-protect-note';
+            note.textContent = 'Indicative only, not a legal statement.';
+            el.appendChild(document.createElement('br'));
+            el.appendChild(note);
+        })
+        .catch(() => {
+            const el = document.getElementById('tp-protect');
+            if (el && el.dataset.fid === featureId) el.textContent = 'Protection status not available';
+        });
+}
+
+async function showSource(featureId, typeCode) {
+    try {
+        // ۱. درخواست به API با violation_type جدید
+        const res = await fetch(API_BASE + '/api/rules/explain', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                feature_id: featureId,
+                violation_type: 'root_damage',   // ← تغییر به root_damage
+                species: 'Tilia',               // ← یک گونه پیش‌فرض معتبر
+                language: 'de'
+            })
+        });
+        
+        if (!res.ok) {
+            const err = await res.json();
+            alert('API Error: ' + (err.detail || 'Status ' + res.status));
+            return;
+        }
+        
+        const data = await res.json();
+        
+        // ۲. بررسی وجود فیلد explanation (نه فقط source_section)
+        if (data.explanation) {
+            const overlap = data.overlap_amount !== undefined ? data.overlap_amount.toFixed(3) : "0.000";
+            const overlapPercent = (parseFloat(overlap) * 100).toFixed(1);
+
+            alert(
+                '📜 Legal Source\n\n' +
+                'Standard: DIN 18920\n' +
+                'Section: ' + (data.source_section || '4.10') + '\n' +
+                'Model: ' + (data.model_version || 'unknown') + '\n' +
+                'Overlap Amount: ' + overlap + ' m (' + overlapPercent + '%)\n\n' +
+                'Explanation:\n' + data.explanation
+            );
+        } else {
+            alert('No legal source available for this feature.');
+        }
+    } catch (e) {
+        console.error('Failed to fetch source:', e);
+        alert('Failed to load legal source. Check console (F12) for details.');
     }
 }
 
@@ -522,12 +652,7 @@ function closeDetailPanel() {
 function bindUI() {
     document.getElementById('btn-refresh').addEventListener('click', () => {
         checkHealth();
-        loadStats();
         loadFeaturesInStudyArea();
-    });
-
-    document.getElementById('btn-dark').addEventListener('click', () => {
-        document.body.classList.toggle('dark');
     });
 
     document.getElementById('btn-apply-filters').addEventListener('click', () => {
@@ -562,13 +687,6 @@ function bindUI() {
                 ]
             });
         }
-    });
-
-    document.getElementById('btn-reset-filters').addEventListener('click', () => {
-        document.getElementById('filter-bezirk').value = '';
-        document.getElementById('filter-art').value = '';
-        document.getElementById('filter-limit').value = 500;
-        loadFeaturesInStudyArea();
     });
 
     document.getElementById('detail-close').addEventListener('click', closeDetailPanel);
@@ -640,20 +758,14 @@ function drawZonesOnMap() {
 
         const isActive = zone.is_active;
         const layer = L.geoJSON(zone.polygon, {
+            interactive: false,
             style: {
-                color: isActive ? '#2ecc71' : '#3498db',
-                weight: isActive ? 3 : 2,
-                opacity: 0.8,
-                fillColor: isActive ? '#2ecc71' : '#3498db',
-                fillOpacity: isActive ? 0.15 : 0.05,
-                dashArray: isActive ? null : '5, 5'
-            }
-        });
-
-        layer.bindPopup(`<strong>${zone.name}</strong>`);
-        layer.on('click', () => {
-            if (!isActive) {
-                activateZone(zone.zone_id);
+                color: THEME.tree,
+                weight: isActive ? 1.5 : 1,
+                opacity: 0.9,
+                fillColor: THEME.tree,
+                fillOpacity: isActive ? 0.06 : 0.03,
+                dashArray: '6, 6'
             }
         });
 
@@ -748,9 +860,10 @@ function onMouseMove(e) {
 
     const bounds = L.latLngBounds(drawStart, e.latlng);
     drawTemp = L.rectangle(bounds, {
-        color: '#3498db',
-        weight: 2,
-        fillOpacity: 0.2
+        color: THEME.ink,
+        weight: 1.5,
+        fillColor: THEME.yellow,
+        fillOpacity: 0.3
     }).addTo(map);
 }
 
@@ -817,7 +930,7 @@ function onMouseUp(e) {
                     console.log('✅ Polygon clipped to Kreuzberg');
                     finalPolygon = clipped.geometry;
                 } else {
-                    alert('⚠️ کادرت کاملاً بیرون Kreuzberg بود. لطفاً یه کادر داخل خط‌چین نارنجی بکش.');
+                    alert('⚠️ کادرت کاملاً بیرون Kreuzberg بود. لطفاً یه کادر داخل خط‌چین مشکی بکش.');
                     cancelDrawingMode();
                     return;
                 }
@@ -829,10 +942,11 @@ function onMouseUp(e) {
 
     if (currentPolygon) currentPolygon.remove();
     currentPolygon = L.geoJSON(finalPolygon, {
-        color: '#3498db',
-        weight: 3,
-        fillOpacity: 0.1,
-        dashArray: '5, 5'
+        color: THEME.ink,
+        weight: 2,
+        fillColor: THEME.yellow,
+        fillOpacity: 0.3,
+        dashArray: '4, 4'
     }).addTo(map);
 
     setTimeout(() => {
@@ -881,7 +995,6 @@ function initZonesUI() {
 // ============================================
 // Run
 // ============================================
-setTimeout(loadBezirke, 2000);
 setTimeout(() => {
     console.log('🚀 Initializing Zones...');
     initZonesLayer();
