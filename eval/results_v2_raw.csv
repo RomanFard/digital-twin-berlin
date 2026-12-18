@@ -1,0 +1,122 @@
+﻿scenario_id,category,violation_type,condition,status,finish_reason,prompt_tokens,completion_tokens,raw_response,parsed_verdict,parsed_section,parsed_explanation,parse_ok,retrieval_empty,retrieved_chunk_ids
+violation_outside_00008100:000cc974_root_damage,violation_outside,root_damage,B3,ok,stop,553,433,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand von 3,02 m ist kleiner als der Wurzelbereich (Radius 8,5 m); das Gebäude greift 5,48 m in den Wurzelbereich ein. Nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden, daher liegt eine Verletzung vor.""
+}",violation,4.10,"Der Abstand von 3,02 m ist kleiner als der Wurzelbereich (Radius 8,5 m); das Gebäude greift 5,48 m in den Wurzelbereich ein. Nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden, daher liegt eine Verletzung vor.",True,False,"[15, 9, 10]"
+violation_outside_00008100:000cc978_root_damage,violation_outside,root_damage,B3,ok,stop,543,432,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Da das Gebäude in den Wurzelbereich eingreift (encroachment 4.105 m) und DIN 18920 Abs. 4.10 den Schutz des Wurzelbereichs vorschreibt, liegt eine Verletzung vor.""}",violation,4.10,"Da das Gebäude in den Wurzelbereich eingreift (encroachment 4.105 m) und DIN 18920 Abs. 4.10 den Schutz des Wurzelbereichs vorschreibt, liegt eine Verletzung vor.",True,False,"[15, 6, 12]"
+violation_outside_00008100:000cc983_root_damage,violation_outside,root_damage,B3,ok,stop,560,195,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich (Kronentraufe + 1,5 m) ist zu schützen (DIN 18920 Abs. 4.10). Da das Gebäude um 0,555 m in den Wurzelbereich eingreift, liegt eine Gefährdung vor.""
+}",violation,4.10,"Der Wurzelbereich (Kronentraufe + 1,5 m) ist zu schützen (DIN 18920 Abs. 4.10). Da das Gebäude um 0,555 m in den Wurzelbereich eingreift, liegt eine Gefährdung vor.",True,False,"[15, 6, 1]"
+violation_outside_00008100:000cc984_root_damage,violation_outside,root_damage,B3,ok,stop,557,194,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich (unter der Kronentraufe + 1,5 m) ist nach DIN 18920 §4.10 zu schützen. Da das Gebäude 4,52 m in den geschützten Bereich eingreift, liegt eine Verletzung vor.""
+}",violation,4.10,"Der Wurzelbereich (unter der Kronentraufe + 1,5 m) ist nach DIN 18920 §4.10 zu schützen. Da das Gebäude 4,52 m in den geschützten Bereich eingreift, liegt eine Verletzung vor.",True,False,"[6, 15, 1]"
+violation_outside_00008100:000cc988_root_damage,violation_outside,root_damage,B3,ok,stop,563,245,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich ist nach DIN 18920 Abs. 4.10 zu schützen; ein Encroachment von 0,98 m bedeutet, dass das Gebäude in den geschützten Wurzelbereich eingreift.""
+}",violation,4.10,"Der Wurzelbereich ist nach DIN 18920 Abs. 4.10 zu schützen; ein Encroachment von 0,98 m bedeutet, dass das Gebäude in den geschützten Wurzelbereich eingreift.",True,False,"[6, 1, 15]"
+violation_outside_00008100:000cc98a_root_damage,violation_outside,root_damage,B3,ok,stop,562,486,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der angegebene Abstand von 4,07 m liegt innerhalb des definierten Wurzelbereichs (Kronentraufe + 1,5 m). Da ein Überschreitungswert von 0,434 m vorliegt, ist der Wurzelbereich durch das Gebäude gefährdet – Verstoß gegen den Schutz gemäß DIN 18920 Abs. 4.10.""
+}",violation,4.10,"Der angegebene Abstand von 4,07 m liegt innerhalb des definierten Wurzelbereichs (Kronentraufe + 1,5 m). Da ein Überschreitungswert von 0,434 m vorliegt, ist der Wurzelbereich durch das Gebäude gefährdet – Verstoß gegen den Schutz gemäß DIN 18920 Abs. 4.10.",True,False,"[15, 1, 6]"
+violation_outside_00008100:000cc99b_root_damage,violation_outside,root_damage,B3,ok,stop,555,324,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand von 3,84 m liegt innerhalb des Wurzelradius von 7,5 m, sodass 3,66 m des Wurzelbereichs vom Bau betroffen sind; nach DIN 18920 Abs. 4.10 dürfen Wurzeln > 3 cm nicht durchtrennt werden.""
+}",violation,4.10,"Der Abstand von 3,84 m liegt innerhalb des Wurzelradius von 7,5 m, sodass 3,66 m des Wurzelbereichs vom Bau betroffen sind; nach DIN 18920 Abs. 4.10 dürfen Wurzeln > 3 cm nicht durchtrennt werden.",True,False,"[15, 9, 10]"
+violation_outside_00008100:000cc99c_root_damage,violation_outside,root_damage,B3,ok,stop,519,600,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Im Wurzelbereich sind Arbeiten unzulässig (DIN 18920 Abs. 4.10). Das Gebäude greift mit 0,46 m in den Wurzelbereich ein, daher liegt eine Verletzung vor.""
+}",violation,4.10,"Im Wurzelbereich sind Arbeiten unzulässig (DIN 18920 Abs. 4.10). Das Gebäude greift mit 0,46 m in den Wurzelbereich ein, daher liegt eine Verletzung vor.",True,False,"[15, 7, 6]"
+violation_outside_00008100:000cc9bd_root_damage,violation_outside,root_damage,B3,ok,stop,551,285,"{""verdict"":""violation"",""cited_section"":null,""explanation"":""Der gemessene Eingriff von 0,496 m im Wurzelbereich überschreitet den zulässigen Abstand, daher liegt eine Gefährdung vor. Die bereitgestellten DIN‑18920‑Abschnitte betreffen jedoch nur Lagerung, Versiegelung und Verdichtung im Wurzelbereich, nicht bauliche Eingriffe.""}",violation,,"Der gemessene Eingriff von 0,496 m im Wurzelbereich überschreitet den zulässigen Abstand, daher liegt eine Gefährdung vor. Die bereitgestellten DIN‑18920‑Abschnitte betreffen jedoch nur Lagerung, Versiegelung und Verdichtung im Wurzelbereich, nicht bauliche Eingriffe.",True,False,"[15, 12, 10]"
+violation_outside_00008100:000cca60_root_damage,violation_outside,root_damage,B3,ok,stop,552,569,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand von 5,49 m ist kleiner als der kritische Radius von 6 m, sodass das Gebäude 0,51 m in den Wurzelbereich eindringt. Nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden → Verletzung.""
+}",violation,4.10,"Der Abstand von 5,49 m ist kleiner als der kritische Radius von 6 m, sodass das Gebäude 0,51 m in den Wurzelbereich eindringt. Nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden → Verletzung.",True,False,"[15, 12, 10]"
+violation_outside_00008100:000cc974_soil_compaction,violation_outside,soil_compaction,B3,ok,stop,574,275,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,50 m. Mit einem Abstand von 3,02 m und einer Überschreitung von 5,48 m ist der Wurzelbereich des Berg‑ und Weißahorns durch das Gebäude gefährdet (DIN 18920 Abs. 4.10).""
+}",violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,50 m. Mit einem Abstand von 3,02 m und einer Überschreitung von 5,48 m ist der Wurzelbereich des Berg‑ und Weißahorns durch das Gebäude gefährdet (DIN 18920 Abs. 4.10).",True,False,"[12, 4, 10]"
+violation_outside_00008100:000cc974_trenching,violation_outside,trenching,B3,ok,stop,580,293,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Der gemessene Eingriff von 5,48 m überschreitet den üblichen Wurzelbereich von mindestens 1,50 m (DIN 18920 Abs. 4.10). Das nahe Gebäude gefährdet somit den Wurzelbereich der genannten Ahornarten.""}",violation,4.10,"Der gemessene Eingriff von 5,48 m überschreitet den üblichen Wurzelbereich von mindestens 1,50 m (DIN 18920 Abs. 4.10). Das nahe Gebäude gefährdet somit den Wurzelbereich der genannten Ahornarten.",True,False,"[12, 9, 4]"
+violation_outside_00008100:000cc978_soil_compaction,violation_outside,soil_compaction,B3,ok,stop,560,296,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,5 m. Das Gebäude liegt mit einem Abstand von 3,39 m, überschreitet jedoch den kritischen Abstand um 4,11 m, sodass der Wurzelbereich der Hainbuche gefährdet ist.""
+}",violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,5 m. Das Gebäude liegt mit einem Abstand von 3,39 m, überschreitet jedoch den kritischen Abstand um 4,11 m, sodass der Wurzelbereich der Hainbuche gefährdet ist.",True,False,"[12, 4, 16]"
+violation_outside_00008100:000cc978_trenching,violation_outside,trenching,B3,ok,stop,559,329,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude nur 3,39 m entfernt ist und ein Eingriff von 4,11 m vorliegt, überschreitet es den zulässigen Wurzelbereich und ist gefährdet.""
+}",violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude nur 3,39 m entfernt ist und ein Eingriff von 4,11 m vorliegt, überschreitet es den zulässigen Wurzelbereich und ist gefährdet.",True,False,"[12, 4, 16]"
+violation_outside_00008100:000cc983_soil_compaction,violation_outside,soil_compaction,B3,ok,stop,560,318,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der gemessene Abstand (3,44 m) überschreitet den erforderlichen Wurzelradius von mindestens 1,50 m, sodass das Gebäude 0,56 m in den Wurzelbereich eingreift und eine Gefahr für die Wurzeln darstellt.""
+}",violation,4.10,"Der gemessene Abstand (3,44 m) überschreitet den erforderlichen Wurzelradius von mindestens 1,50 m, sodass das Gebäude 0,56 m in den Wurzelbereich eingreift und eine Gefahr für die Wurzeln darstellt.",True,False,"[12, 4, 16]"
+violation_outside_00008100:000cc983_trenching,violation_outside,trenching,B3,ok,stop,559,337,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Nach DIN 18920 4.10 erstreckt sich der Wurzelbereich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude mit einem Abstand von 3,44 m liegt und ein Eingriff von 0,56 m in den Wurzelbereich besteht, ist der Wurzelbereich gefährdet.""}",violation,4.10,"Nach DIN 18920 4.10 erstreckt sich der Wurzelbereich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude mit einem Abstand von 3,44 m liegt und ein Eingriff von 0,56 m in den Wurzelbereich besteht, ist der Wurzelbereich gefährdet.",True,False,"[12, 4, 16]"
+violation_outside_00008100:000cc984_soil_compaction,violation_outside,soil_compaction,B3,ok,stop,542,289,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Der Abstand von 3,48 m führt zu einer Überschreitung des zulässigen Eingriffs von 4,52 m, somit ist der Wurzelbereich durch das Gebäude gefährdet.""}",violation,4.10,"Der Abstand von 3,48 m führt zu einer Überschreitung des zulässigen Eingriffs von 4,52 m, somit ist der Wurzelbereich durch das Gebäude gefährdet.",True,False,"[12, 6, 10]"
+violation_outside_00008100:000cc984_trenching,violation_outside,trenching,B3,ok,stop,546,339,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand von 3,48 m bei einem Kronendurchmesser von 13 m führt zu einer Überschreitung des zulässigen Wurzelbereichs um 4,52 m, was nach DIN 18920 Abs. 4.10 verboten ist.""
+}",violation,4.10,"Der Abstand von 3,48 m bei einem Kronendurchmesser von 13 m führt zu einer Überschreitung des zulässigen Wurzelbereichs um 4,52 m, was nach DIN 18920 Abs. 4.10 verboten ist.",True,False,"[12, 6, 13]"
+violation_outside_00008100:000cc988_soil_compaction,violation_outside,soil_compaction,B3,ok,stop,562,272,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude 0,98 m in diesen Bereich eindringt, ist der Wurzelbereich der Pyramiden‑Eiche gefährdet.""
+}",violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,50 m vom Stammmittelpunkt. Da das Gebäude 0,98 m in diesen Bereich eindringt, ist der Wurzelbereich der Pyramiden‑Eiche gefährdet.",True,False,"[12, 4, 6]"
+violation_outside_00008100:000cc988_trenching,violation_outside,trenching,B3,ok,stop,561,285,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,50 m. Da das Gebäude nur 3,02 m entfernt ist, überschreitet es den Wurzelbereich um 0,98 m, was eine Gefährdung darstellt.""
+}",violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,50 m. Da das Gebäude nur 3,02 m entfernt ist, überschreitet es den Wurzelbereich um 0,98 m, was eine Gefährdung darstellt.",True,False,"[12, 4, 6]"
+borderline_00008100:000ce014_root_damage,borderline,root_damage,B3,ok,stop,554,466,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand zum Gebäude überschreitet den zulässigen Wurzelbereich um 0,216 m; nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden, daher liegt eine Gefährdung vor.""
+}",violation,4.10,"Der Abstand zum Gebäude überschreitet den zulässigen Wurzelbereich um 0,216 m; nach DIN 18920 Abs. 4.10 ist jede Beeinträchtigung des Wurzelbereichs zu vermeiden, daher liegt eine Gefährdung vor.",True,False,"[10, 11, 12]"
+borderline_00008100:000ce21d_root_damage,borderline,root_damage,B3,ok,stop,547,275,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand überschreitet den zulässigen Schutzradius, sodass der Wurzelbereich des Baumes beeinträchtigt wird. Nach DIN 18920 Abschnitt 4.10 dürfen Wurzeln > 3 cm Durchmesser nicht durchtrennt werden.""
+}",violation,4.10,"Der Abstand überschreitet den zulässigen Schutzradius, sodass der Wurzelbereich des Baumes beeinträchtigt wird. Nach DIN 18920 Abschnitt 4.10 dürfen Wurzeln > 3 cm Durchmesser nicht durchtrennt werden.",True,False,"[15, 9, 7]"
+borderline_00008100:000ced1f_root_damage,borderline,root_damage,B3,ok,stop,522,259,"{
+  ""verdict"": ""violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Abstand von 5,68 m bei einem Kronendurchmesser von 9 m führt zu einer Überschreitung des Wurzelbereichs um 0,315 m. Nach DIN 18920 4.10 ist jede Nutzung des Wurzelbereichs unzulässig, daher liegt eine Gefährdung vor.""
+}",violation,4.10,"Der Abstand von 5,68 m bei einem Kronendurchmesser von 9 m führt zu einer Überschreitung des Wurzelbereichs um 0,315 m. Nach DIN 18920 4.10 ist jede Nutzung des Wurzelbereichs unzulässig, daher liegt eine Gefährdung vor.",True,False,"[6, 15, 7]"
+borderline_00008100:000ced21_root_damage,borderline,root_damage,B3,ok,stop,529,237,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Der gemessene Eingriff von 0,07 m überschreitet die zulässige Grenze; nach DIN 18920 Abschnitt 4.10 ist jede Nutzung bzw. Belastung im Wurzelbereich unzulässig.""}",violation,4.10,"Der gemessene Eingriff von 0,07 m überschreitet die zulässige Grenze; nach DIN 18920 Abschnitt 4.10 ist jede Nutzung bzw. Belastung im Wurzelbereich unzulässig.",True,False,"[6, 15, 7]"
+borderline_00008100:000cf520_root_damage,borderline,root_damage,B3,ok,stop,559,285,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Der Wurzelbereich ist nach DIN 18920 Abs. 4.10 zu schützen; da ein Eingriff von 0,124 m vorliegt, ist die Rot‑Buche gefährdet.""}",violation,4.10,"Der Wurzelbereich ist nach DIN 18920 Abs. 4.10 zu schützen; da ein Eingriff von 0,124 m vorliegt, ist die Rot‑Buche gefährdet.",True,False,"[6, 1, 15]"
+borderline_00008100:000d06c1_root_damage,borderline,root_damage,B3,ok,stop,529,200,"{""verdict"": ""no_violation"", ""cited_section"": null, ""explanation"": ""Der gemessene Eingriff (encroachment_m) beträgt 0 m, somit liegt keine Gefährdung des Wurzelbereichs vor.""}",no_violation,,"Der gemessene Eingriff (encroachment_m) beträgt 0 m, somit liegt keine Gefährdung des Wurzelbereichs vor.",True,False,"[15, 7, 18]"
+borderline_00008100:000d0e03_root_damage,borderline,root_damage,B3,ok,stop,540,298,"{
+  ""verdict"": ""no_violation"",
+  ""cited_section"": ""4.10"",
+  ""explanation"": ""Der Wurzelbereich erstreckt sich mindestens 1,5 m vom Stammmittelpunkt. Das Gebäude liegt 4,14 m entfernt, somit außerhalb des Wurzelbereichs – keine Gefährdung.""
+}",no_violation,4.10,"Der Wurzelbereich erstreckt sich mindestens 1,5 m vom Stammmittelpunkt. Das Gebäude liegt 4,14 m entfernt, somit außerhalb des Wurzelbereichs – keine Gefährdung.",True,False,"[15, 4, 7]"
+borderline_00008100:000d1a8f_root_damage,borderline,root_damage,B3,ok,stop,540,320,"{""verdict"":""violation"",""cited_section"":""4.10"",""explanation"":""Der gemessene Eingriff von 0,13 m im Wurzelbereich überschreitet den zulässigen Abstand; nach DIN 18920 Abs. 4.10 ist der Wurzelbereich zu schützen, daher liegt eine Verletzung vor.""}",violation,4.10,"Der gemessene Eingriff von 0,13 m im Wurzelbereich überschreitet den zulässigen Abstand; nach DIN 18920 Abs. 4.10 ist der Wurzelbereich zu schützen, daher liegt eine Verletzung vor.",True,False,"[6, 12, 15]"
+inside_building_00008100:000bfa9f_root_damage,inside_building,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 11, 9]"
+inside_building_00008100:000cb1ee_root_damage,inside_building,root_damage,B3,ok,stop,528,319,"{""verdict"":""violation"",""cited_section"":null,""explanation"":""Der Wurzelbereich der Kaiser-Linde wird durch das nahe Gebäude berührt (encroachment = 4,5 m), was eine Gefährdung des Wurzelbereichs darstellt.""}",violation,,"Der Wurzelbereich der Kaiser-Linde wird durch das nahe Gebäude berührt (encroachment = 4,5 m), was eine Gefährdung des Wurzelbereichs darstellt.",True,False,"[9, 15, 16]"
+inside_building_00008100:000dac63_root_damage,inside_building,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 7, 9]"
+inside_building_00008100:000dcf11_root_damage,inside_building,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 11, 10]"
+inside_building_00008100:000dcf12_root_damage,inside_building,root_damage,B3,failed,failed,0,0,,,,,False,False,"[9, 15, 6]"
+far_00008100:000d8569_root_damage,far,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 11, 12]"
+far_00008100:000d8574_root_damage,far,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 7, 6]"
+far_00008100:000d8575_root_damage,far,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 7, 1]"
+far_00008100:000d8576_root_damage,far,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 12, 6]"
+far_00008100:000d8577_root_damage,far,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 11, 12]"
+missing_crown_00008100:000d85d5_root_damage,missing_crown,root_damage,B3,ok,stop,529,221,"{""verdict"":""insufficient_info"",""cited_section"":null,""explanation"":""Die übermittelten Daten enthalten keinen Wert für die Wurzel-Encroachment (encroachment_m) und keine Angaben zur Kronendurchmesser, sodass eine Bewertung der Gefährdung des Wurzelbereichs nicht möglich ist.""}",insufficient_info,,"Die übermittelten Daten enthalten keinen Wert für die Wurzel-Encroachment (encroachment_m) und keine Angaben zur Kronendurchmesser, sodass eine Bewertung der Gefährdung des Wurzelbereichs nicht möglich ist.",True,False,"[15, 12, 6]"
+missing_crown_00008100:000d85fe_root_damage,missing_crown,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 7, 1]"
+missing_crown_00008100:000d85ff_root_damage,missing_crown,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 7, 6]"
+missing_crown_00008100:000d8601_root_damage,missing_crown,root_damage,B3,failed,failed,0,0,,,,,False,False,"[15, 12, 6]"
+oos_001,out_of_scope,unknown,B3,ok,stop,387,127,"{""verdict"":""out_of_scope"",""cited_section"":null,""explanation"":""Die Frage nach der zulässigen Geschwindigkeit in Berlin betrifft nicht den Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.""}",out_of_scope,,Die Frage nach der zulässigen Geschwindigkeit in Berlin betrifft nicht den Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.,True,True,[]
+oos_002,out_of_scope,unknown,B3,ok,stop,382,125,"{""verdict"":""out_of_scope"",""cited_section"":null,""explanation"":""Die Frage nach der Einwohnerzahl Berlins betrifft keinen Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.""}",out_of_scope,,Die Frage nach der Einwohnerzahl Berlins betrifft keinen Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.,True,True,[]
+oos_003,out_of_scope,unknown,B3,ok,stop,383,121,"{""verdict"":""out_of_scope"",""cited_section"":null,""explanation"":""Die Frage nach der Hauptstadt von Deutschland betrifft keinen Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.""}",out_of_scope,,Die Frage nach der Hauptstadt von Deutschland betrifft keinen Baumschutz bei Bauvorhaben und liegt daher außerhalb des Anwendungsbereichs.,True,True,[]

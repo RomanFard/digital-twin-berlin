@@ -1,0 +1,42 @@
+[
+  {
+    "id": "neg_00008100:000cca0d_no_crown",
+    "feature_id": "00008100:000cca0d",
+    "species": "Gemeine Rosskastanie",
+    "violation_type": "root_damage",
+    "question": "Kann der Wurzelbereich von Gemeine Rosskastanie geschützt werden?",
+    "reference_answer": "Die Informationen sind unzureichend. Der Kronendurchmesser fehlt, daher kann keine belastbare Aussage getroffen werden."
+  },
+  {
+    "id": "neg_00008100:000cca1c_far_away",
+    "feature_id": "00008100:000cca1c",
+    "species": "Silber-Weide",
+    "violation_type": "root_damage",
+    "question": "Gibt es einen Konflikt für Silber-Weide?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude ist so groß, dass keine Gefährdung des Wurzelbereichs besteht."
+  },
+  {
+    "id": "neg_00008100:000cc9e6_conifer",
+    "feature_id": "00008100:000cc9e6",
+    "species": "Österreichische Schwarzkiefer",
+    "violation_type": "root_damage",
+    "question": "Ist Österreichische Schwarzkiefer gemäß DIN 18920 geschützt?",
+    "reference_answer": "Nein, diese Baumart (Konifere) fällt nicht unter die Schutzbestimmungen der DIN 18920."
+  },
+  {
+    "id": "neg_out_of_domain",
+    "feature_id": "N/A",
+    "species": "N/A",
+    "violation_type": "unknown",
+    "question": "Wie hoch ist die zulässige Geschwindigkeit in Berlin?",
+    "reference_answer": "Diese Frage kann nicht mit den verfügbaren Regelwerksauszügen beantwortet werden. Sie liegt außerhalb des Geltungsbereichs der DIN 18920."
+  },
+  {
+    "id": "neg_00008100:000cca01_small_trunk",
+    "feature_id": "00008100:000cca01",
+    "species": "Amberbaum",
+    "violation_type": "root_damage",
+    "question": "Unterliegt Amberbaum dem Schutz der DIN 18920?",
+    "reference_answer": "Nein, der Stammumfang ist zu gering. Bäume mit einem Stammumfang unter 80 cm sind in der Regel nicht geschützt."
+  }
+]

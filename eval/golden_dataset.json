@@ -1,0 +1,365 @@
+[
+  {
+    "id": "calc_00008100:000cca0f",
+    "feature_id": "00008100:000cca0f",
+    "species": "Krim-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 13.0,
+    "distance_m": 27.88743524780892,
+    "radius_m": 8.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Krim-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 27.89 m, was größer als der Wurzelbereich (Radius 8.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca10",
+    "feature_id": "00008100:000cca10",
+    "species": "Winter-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 9.0,
+    "distance_m": 30.37418938871505,
+    "radius_m": 6.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Winter-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 30.37 m, was größer als der Wurzelbereich (Radius 6.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca11",
+    "feature_id": "00008100:000cca11",
+    "species": "Krim-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 13.0,
+    "distance_m": 30.225608333031683,
+    "radius_m": 8.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Krim-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 30.23 m, was größer als der Wurzelbereich (Radius 8.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca12",
+    "feature_id": "00008100:000cca12",
+    "species": "Krim-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 10.0,
+    "distance_m": 29.702397616810345,
+    "radius_m": 6.5,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Krim-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 29.70 m, was größer als der Wurzelbereich (Radius 6.50 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca13",
+    "feature_id": "00008100:000cca13",
+    "species": "Krim-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 15.0,
+    "distance_m": 37.56406637452725,
+    "radius_m": 9.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Krim-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 37.56 m, was größer als der Wurzelbereich (Radius 9.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca14",
+    "feature_id": "00008100:000cca14",
+    "species": "Hainbuche",
+    "violation_type": "root_damage",
+    "crown_diameter": 7.0,
+    "distance_m": 21.53782254896266,
+    "radius_m": 5.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Hainbuche durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 21.54 m, was größer als der Wurzelbereich (Radius 5.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca15",
+    "feature_id": "00008100:000cca15",
+    "species": "Krim-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 8.0,
+    "distance_m": 22.064020217597168,
+    "radius_m": 5.5,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Krim-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 22.06 m, was größer als der Wurzelbereich (Radius 5.50 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca17",
+    "feature_id": "00008100:000cca17",
+    "species": "Sommer-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 15.0,
+    "distance_m": 27.590607867110673,
+    "radius_m": 9.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Sommer-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 27.59 m, was größer als der Wurzelbereich (Radius 9.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca18",
+    "feature_id": "00008100:000cca18",
+    "species": "Österreichische Schwarzkiefer",
+    "violation_type": "root_damage",
+    "crown_diameter": 5.0,
+    "distance_m": 34.476054367106336,
+    "radius_m": 4.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Österreichische Schwarzkiefer durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 34.48 m, was größer als der Wurzelbereich (Radius 4.00 m) ist.",
+    "protected_status": "not_protected"
+  },
+  {
+    "id": "calc_00008100:000cca2d",
+    "feature_id": "00008100:000cca2d",
+    "species": "Winter-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 12.0,
+    "distance_m": 16.667791167836274,
+    "radius_m": 7.5,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Winter-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 16.67 m, was größer als der Wurzelbereich (Radius 7.50 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca2e",
+    "feature_id": "00008100:000cca2e",
+    "species": "Winter-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 5.0,
+    "distance_m": 20.488222007787446,
+    "radius_m": 4.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Winter-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 20.49 m, was größer als der Wurzelbereich (Radius 4.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca31",
+    "feature_id": "00008100:000cca31",
+    "species": "Winter-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 4.0,
+    "distance_m": 16.55514854967963,
+    "radius_m": 3.5,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Winter-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 16.56 m, was größer als der Wurzelbereich (Radius 3.50 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca34",
+    "feature_id": "00008100:000cca34",
+    "species": "Berg-Ahorn, Weiss-Ahorn",
+    "violation_type": "root_damage",
+    "crown_diameter": 13.0,
+    "distance_m": 19.553153769952388,
+    "radius_m": 8.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Berg-Ahorn, Weiss-Ahorn durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 19.55 m, was größer als der Wurzelbereich (Radius 8.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca35",
+    "feature_id": "00008100:000cca35",
+    "species": "Winter-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 11.0,
+    "distance_m": 12.897702454447627,
+    "radius_m": 7.0,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Winter-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 12.90 m, was größer als der Wurzelbereich (Radius 7.00 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "calc_00008100:000cca36",
+    "feature_id": "00008100:000cca36",
+    "species": "Berg-Ahorn, Weiss-Ahorn",
+    "violation_type": "root_damage",
+    "crown_diameter": 10.0,
+    "distance_m": 14.81844250873233,
+    "radius_m": 6.5,
+    "encroachment_m": 0.0,
+    "is_violation": false,
+    "question": "Ist der Wurzelbereich von Berg-Ahorn, Weiss-Ahorn durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude beträgt 14.82 m, was größer als der Wurzelbereich (Radius 6.50 m) ist.",
+    "protected_status": "protected"
+  },
+  {
+    "id": "neg_00008100:000cca0d_no_crown",
+    "feature_id": "00008100:000cca0d",
+    "species": "Gemeine Rosskastanie",
+    "violation_type": "root_damage",
+    "question": "Kann der Wurzelbereich von Gemeine Rosskastanie geschützt werden?",
+    "reference_answer": "Die Informationen sind unzureichend. Der Kronendurchmesser fehlt, daher kann keine belastbare Aussage getroffen werden."
+  },
+  {
+    "id": "neg_00008100:000cca1c_far_away",
+    "feature_id": "00008100:000cca1c",
+    "species": "Silber-Weide",
+    "violation_type": "root_damage",
+    "question": "Gibt es einen Konflikt für Silber-Weide?",
+    "reference_answer": "Nein, es liegt kein Verstoß vor. Der Abstand zum nächsten Gebäude ist so groß, dass keine Gefährdung des Wurzelbereichs besteht.",
+    "distance_m": 55.0
+  },
+  {
+    "id": "neg_00008100:000cc9e6_conifer",
+    "feature_id": "00008100:000cc9e6",
+    "species": "Österreichische Schwarzkiefer",
+    "violation_type": "root_damage",
+    "question": "Ist Österreichische Schwarzkiefer gemäß DIN 18920 geschützt?",
+    "reference_answer": "Nein, diese Baumart (Konifere) fällt nicht unter die Schutzbestimmungen der DIN 18920."
+  },
+  {
+    "id": "neg_out_of_domain",
+    "feature_id": "N/A",
+    "species": "N/A",
+    "violation_type": "unknown",
+    "question": "Wie hoch ist die zulässige Geschwindigkeit in Berlin?",
+    "reference_answer": "Diese Frage kann nicht mit den verfügbaren Regelwerksauszügen beantwortet werden. Sie liegt außerhalb des Geltungsbereichs der DIN 18920."
+  },
+  {
+    "id": "neg_00008100:000cca01_small_trunk",
+    "feature_id": "00008100:000cca01",
+    "species": "Amberbaum",
+    "violation_type": "root_damage",
+    "question": "Unterliegt Amberbaum dem Schutz der DIN 18920?",
+    "reference_answer": "Nein, der Stammumfang ist zu gering. Bäume mit einem Stammumfang unter 80 cm sind in der Regel nicht geschützt.",
+    "stammumfg": 65
+  },
+  {
+    "id": "text_001",
+    "question": "Was gilt in Berlin als geschützter Wurzelbereich eines Baumes?",
+    "reference_answer": "Die Bodenfläche unter der Krone (Kronentraufe) zuzüglich 1,50 m nach allen Seiten.",
+    "source_url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/umwelt-und-naturschutzamt/artikel.1176290.php"
+  },
+  {
+    "id": "text_002",
+    "question": "Wie groß ist der Wurzelbereich bei Bäumen in Säulenform?",
+    "reference_answer": "Kronentraufe zuzüglich 5 m statt 1,50 m.",
+    "source_url": "https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/strassen-und-gruenflaechen/gruenflaechen/artikel.1185649.php"
+  },
+  {
+    "id": "text_003",
+    "question": "Ab welchem Stammumfang ist ein Baum nach der Berliner Baumschutzverordnung geschützt?",
+    "reference_answer": "Einstämmige Bäume ab 80 cm Umfang in 1,30 m Höhe; mehrstämmige Bäume, wenn mindestens ein Stamm 50 cm erreicht.",
+    "source_url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/umwelt-und-naturschutzamt/artikel.117838.php"
+  },
+  {
+    "id": "text_004",
+    "question": "Welche Baumarten sind nach der Baumschutzverordnung geschützt?",
+    "reference_answer": "Alle Laubbäume, die Waldkiefer sowie Walnuss und Türkischer Baumhasel; alte Obstbaumarten sind ausgenommen.",
+    "source_url": "https://berlin.de/ba-marzahn-hellersdorf/_assets/umwelt-und-naturschutzamt/flyer_arten_biotop_baumschutz.pdf"
+  },
+  {
+    "id": "text_005",
+    "question": "Wo wird der Stammumfang gemessen, wenn der Kronenansatz tiefer liegt?",
+    "reference_answer": "Gemessen wird in 1,30 m Höhe; liegt der Kronenansatz tiefer, zählt der Umfang unmittelbar unter dem Kronenansatz.",
+    "source_url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/umwelt-und-naturschutzamt/artikel.117838.php"
+  },
+  {
+    "id": "text_006",
+    "question": "Wann ist bei Bauvorhaben ein Antrag nach § 5 BaumSchVO nötig und wo wird er gestellt?",
+    "reference_answer": "Bei Fällung, Kronenschnitt oder Eingriff im Wurzelbereich; bei genehmigungspflichtigen Bauvorhaben wird er mit dem Bauantrag eingereicht.",
+    "source_url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/umwelt-und-naturschutzamt/artikel.1176290.php"
+  },
+  {
+    "id": "text_007",
+    "question": "Wer darf den Antrag für einen Baum auf dem Nachbargrundstück stellen?",
+    "reference_answer": "Nur der Baumeigentümer selbst oder der Bauherr mit dessen Vollmacht.",
+    "source_url": "https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/aemter/umwelt-und-naturschutzamt/artikel.1176290.php"
+  },
+  {
+    "id": "text_008",
+    "question": "Wie ist im Wurzelbereich zu graben?",
+    "reference_answer": "Mit dem schonendsten Verfahren, also Handarbeit oder Absaugen.",
+    "source_url": "https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/strassen-und-gruenflaechen/gruenflaechen/artikel.1185649.php"
+  },
+  {
+    "id": "text_009",
+    "question": "Darf der Wurzelbereich befahren oder belastet werden?",
+    "reference_answer": "Er darf nicht beschwert oder verdichtet werden; ist Befahren unvermeidbar, ist er durch Lastverteilungsplatten zu schützen.",
+    "source_url": "https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/strassen-und-gruenflaechen/gruenflaechen/artikel.1185649.php"
+  },
+  {
+    "id": "text_010",
+    "question": "Sind Gründungen und Baugruben im Wurzelbereich nach DIN 18920 zulässig?",
+    "reference_answer": "Nach DIN 18920:2014-07 dürfen im Wurzelbereich keine Gründungen vorgenommen und keine Gräben, Mulden oder Baugruben hergestellt werden.",
+    "source_url": "https://www.nenndorf.de/assets/Uploads/VTA-Gutachten-Saeuleneichen-Anlage-DIN-18920.pdf",
+    "verification": "Sekundärquelle (Auszug in einem Gutachten): Wortlaut gegen die Norm prüfen"
+  },
+  {
+    "id": "overlap_00008100:000bfa9f",
+    "feature_id": "00008100:000bfa9f",
+    "species": "Douglasfichte, Douglasie",
+    "violation_type": "root_damage",
+    "crown_diameter": 6.0,
+    "stammumfg": 211,
+    "question": "Ist der Wurzelbereich von Douglasfichte, Douglasie durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Ja, es liegt ein Verstoß vor. Der Baum steht innerhalb des Gebäudes. Gemäß DIN 18920 Abschnitt 4.10 ist der Wurzelbereich zu schützen."
+  },
+  {
+    "id": "overlap_00008100:000cb1ee",
+    "feature_id": "00008100:000cb1ee",
+    "species": "Kaiser-Linde",
+    "violation_type": "root_damage",
+    "crown_diameter": 6.0,
+    "stammumfg": 75,
+    "question": "Ist der Wurzelbereich von Kaiser-Linde durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Ja, es liegt ein Verstoß vor. Der Baum steht innerhalb des Gebäudes. Gemäß DIN 18920 Abschnitt 4.10 ist der Wurzelbereich zu schützen."
+  },
+  {
+    "id": "overlap_00008100:000dac63",
+    "feature_id": "00008100:000dac63",
+    "species": "Spitz-Ahorn",
+    "violation_type": "root_damage",
+    "crown_diameter": 15.0,
+    "stammumfg": 204,
+    "question": "Ist der Wurzelbereich von Spitz-Ahorn durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Ja, es liegt ein Verstoß vor. Der Baum steht innerhalb des Gebäudes. Gemäß DIN 18920 Abschnitt 4.10 ist der Wurzelbereich zu schützen."
+  },
+  {
+    "id": "overlap_00008100:000dcf11",
+    "feature_id": "00008100:000dcf11",
+    "species": "Feuer-Ahorn",
+    "violation_type": "root_damage",
+    "crown_diameter": 5.0,
+    "stammumfg": 150,
+    "question": "Ist der Wurzelbereich von Feuer-Ahorn durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Ja, es liegt ein Verstoß vor. Der Baum steht innerhalb des Gebäudes. Gemäß DIN 18920 Abschnitt 4.10 ist der Wurzelbereich zu schützen."
+  },
+  {
+    "id": "overlap_00008100:000dcf12",
+    "feature_id": "00008100:000dcf12",
+    "species": "Eschen-Ahorn",
+    "violation_type": "root_damage",
+    "crown_diameter": 4.0,
+    "stammumfg": 80,
+    "question": "Ist der Wurzelbereich von Eschen-Ahorn durch das nahe Gebäude gefährdet?",
+    "reference_answer": "Ja, es liegt ein Verstoß vor. Der Baum steht innerhalb des Gebäudes. Gemäß DIN 18920 Abschnitt 4.10 ist der Wurzelbereich zu schützen."
+  }
+]
