@@ -10,6 +10,10 @@
   --accent: #2ee6b6;
   --accent-soft: rgba(46, 230, 182, 0.14);
   --danger: #ff5d6c;
+  --header-bg: #f2f2f0;
+  --header-border: #dcdcd8;
+  --header-fg: #111111;
+  --header-muted: #55555a;
 }
 
 @theme inline {
@@ -22,6 +26,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
+  --color-header-bg: var(--header-bg);
+  --color-header-border: var(--header-border);
+  --color-header-fg: var(--header-fg);
+  --color-header-muted: var(--header-muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

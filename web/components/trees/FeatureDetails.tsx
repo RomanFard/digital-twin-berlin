@@ -1,7 +1,181 @@
-"use client";
+﻿"use client";
 
+import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
 import type { Feature } from "@/types/tree";
+import { PROTECTION_LABELS, REASON_TEXTS, CAVEAT } from "@/lib/protection-codes";
 
+const PROTECTION_URL = "http://127.0.0.1:8001/api/protection";
+
+
+function ProtectionInfo({ featureId, p, r }: { featureId: string; p?: string; r?: string }) {
+  const locale = useLocale();
+  const lang = locale === "de" ? "de" : locale === "fa" ? "fa" : "en";
+  const [data, setData] = useState<{ label: string; reason: string; caveat?: string } | null>(null);
+  const [error, setError] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [lawText, setLawText] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setData(null);
+    setError(false);
+    setOpen(false);
+    if (p && r) {
+      setData({
+        label: PROTECTION_LABELS[p]?.[lang] ?? p,
+        reason: REASON_TEXTS[r]?.[lang] ?? r,
+        caveat: CAVEAT[lang],
+      });
+      return () => { cancelled = true; };
+    }
+    fetch(`${PROTECTION_URL}/${encodeURIComponent(featureId)}`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((d) => {
+        if (!cancelled) setData(d);
+      })
+      .catch(() => {
+        if (!cancelled) setError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [featureId, p, r, lang]);
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && lawText === null) {
+      fetch("/data/baumschvo_par2.txt")
+        .then((res) => (res.ok ? res.text() : Promise.reject(res.status)))
+        .then(setLawText)
+        .catch(() => setLawText("Law text could not be loaded."));
+    }
+  };
+
+  if (error) return <div className="text-xs text-text-light">Protection status not available</div>;
+  if (!data) return <div className="text-xs text-text-light">Protection: loading...</div>;
+
+  return (
+    <div className="rounded border border-line bg-card-2 p-2 text-xs">
+      <button
+        onClick={toggle}
+        className="flex w-full items-start justify-between gap-2 text-left"
+        aria-expanded={open}
+      >
+        <span className="min-w-0">
+          <span className="block font-medium text-text">{data.label}</span>
+          <span className="mt-0.5 block text-text">{data.reason}</span>
+        </span>
+        <span className="text-text-light">{open ? "▲" : "▼"}</span>
+      </button>
+      {data.caveat ? (
+        <div className="mt-1 break-words text-[10px] text-text-light">{data.caveat}</div>
+      ) : null}
+      {open && (
+        <div className="mt-2 border-t border-line pt-2">
+          <div className="mb-1 text-[10px] font-semibold uppercase text-text-light">
+            BaumSchVO Berlin, § 2
+          </div>
+          <pre className="max-h-64 overflow-y-auto whitespace-pre-wrap break-words text-[11px] leading-snug text-text">
+            {lawText ?? "Loading..."}
+          </pre>
+        </div>
+      )}
+    </div>
+  );
+}
+const speciesCache = new Map<string, { src: string; page: string } | null>();
+
+function cleanName(name: string): string {
+  return name
+    .replace(/'[^']*'/g, "")
+    .replace(/\s+x\s+/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+async function lookupImage(title: string) {
+  const res = await fetch(
+    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(
+      title.replace(/ /g, "_")
+    )}`
+  );
+  if (!res.ok) return null;
+  const d = await res.json();
+  if (!d.thumbnail?.source) return null;
+  return {
+    src: d.thumbnail.source as string,
+    page: (d.content_urls?.desktop?.page as string) ?? "",
+  };
+}
+
+function SpeciesImage({ latin, genus }: { latin: string; genus: string }) {
+  const [img, setImg] = useState<{ src: string; page: string } | null | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    const full = cleanName(latin);
+    const key = full || genus;
+    if (!key) {
+      setImg(null);
+      return;
+    }
+    if (speciesCache.has(key)) {
+      setImg(speciesCache.get(key) ?? null);
+      return;
+    }
+    setImg(undefined);
+    (async () => {
+      let found: { src: string; page: string } | null = null;
+      try {
+        if (full) found = await lookupImage(full);
+        if (!found && genus) found = await lookupImage(genus);
+      } catch {
+        found = null;
+      }
+      speciesCache.set(key, found);
+      if (!cancelled) setImg(found);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [latin, genus]);
+
+  if (img === undefined) {
+    return <div className="mb-2 h-32 animate-pulse rounded bg-card-2" />;
+  }
+  if (img === null) {
+    return (
+      <div className="mb-2 flex h-32 items-center justify-center rounded bg-card-2 text-4xl">
+        🌳
+      </div>
+    );
+  }
+  return (
+    <div className="mb-2">
+      <img
+        src={img.src}
+        alt={latin}
+        className="h-32 w-full rounded object-cover"
+        loading="lazy"
+      />
+      <div className="mt-0.5 text-[10px] text-text-light">
+        Photo: Wikipedia / Wikimedia Commons
+        {img.page ? (
+          <>
+            {" "}
+            (
+            <a href={img.page} target="_blank" rel="noreferrer" className="underline">
+              source
+            </a>
+            )
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 type Props = {
   feature: Feature | null;
   onClose: () => void;
@@ -46,6 +220,8 @@ export default function FeatureDetails({ feature, onClose }: Props) {
           ✕
         </button>
       </div>
+
+      <SpeciesImage latin={String(a.art_bot ?? "")} genus={String(a.gattung ?? "")} />
 
       <div className="mb-1 flex items-center gap-2">
         <span className="flex h-6 w-6 items-center justify-center rounded bg-accent-soft text-xs font-bold text-accent">
@@ -114,6 +290,13 @@ export default function FeatureDetails({ feature, onClose }: Props) {
               />
             ) : null}
           </dl>
+        </div>
+
+        <div>
+          <div className="mb-1 text-[10px] font-semibold uppercase text-text-light">
+            Tree Protection
+          </div>
+          <ProtectionInfo featureId={feature.feature_id} p={feature._p} r={feature._r} />
         </div>
 
         <div>

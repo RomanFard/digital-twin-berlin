@@ -1,5 +1,33 @@
 {
   "Metadata": {
     "title": "Digitaler Zwilling Berlin"
+  },
+  "Nav": {
+    "home": "Startseite",
+    "projects": "Projekte",
+    "research": "Forschung",
+    "services": "Leistungen",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache",
+    "digitalTwin": "Digitaler Zwilling & Forschung",
+    "urbanDesign": "Städtebau",
+    "architecture": "Architektur & Innenraum",
+    "productDesign": "Produktdesign",
+    "treeTwin": "Urbaner Digitaler Zwilling für den Baumschutz",
+    "spatialApi": "Live-Demo / Räumliche API",
+    "unrealVisuals": "Unreal-Engine-Visuals",
+    "conceptNote": "Konzeptnotiz",
+    "geoSofia": "GeoSofia 2026",
+    "treeIdentity": "Identifizierbare Stadtbäume",
+    "propertyAudit": "Grundstückserhebung Bezirk 2, Hamedan",
+    "hadiPlans": "Hadi-Pläne von Azereh und Chenar Sofla",
+    "jorghanPlan": "Detailplan der Stadt Jorghan",
+    "municipalDesign": "Kommunale Gestaltungsprojekte",
+    "fekrkade": "Fekrkade Hamedan",
+    "generator": "Gasbetriebener Generator",
+    "viewAll": "Alle ansehen: {name}"
   }
 }

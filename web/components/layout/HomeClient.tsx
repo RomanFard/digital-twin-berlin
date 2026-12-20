@@ -1,56 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Feature } from "@/types/tree";
-import SidePanel from "@/components/trees/SidePanel";
 import MapLoader from "@/components/map/MapLoader";
 import FeatureDetails from "@/components/trees/FeatureDetails";
-import LayersCard from "@/components/map/LayersCard";
-import ZonesCard from "@/components/map/ZonesCard";
-import Rail from "@/components/layout/Rail";
+import RightCard from "@/components/layout/RightCard";
+import DistrictList from "@/components/map/DistrictList";
+import type { Row } from "@/components/map/DistrictTable";
+
+type DistrictsState = {
+  rows: Row[];
+  selectedCode: string | null;
+  stage: "globe" | "city" | "district";
+};
 
 export default function HomeClient() {
   const [selected, setSelected] = useState<Feature | null>(null);
-  const [showLayers, setShowLayers] = useState(true);
-  const [showZones, setShowZones] = useState(true);
-  const [showStats, setShowStats] = useState(false);
+  const [tab, setTab] = useState("districts");
+  const [cardOpen, setCardOpen] = useState(true);
+  const [districts, setDistricts] = useState<DistrictsState>({
+    rows: [],
+    selectedCode: null,
+    stage: "globe",
+  });
+
+  useEffect(() => {
+    if (selected) {
+      setTab("trees");
+      setCardOpen(true);
+    }
+  }, [selected]);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<DistrictsState>).detail;
+      setDistricts(detail);
+      if (detail.selectedCode) {
+        setTab("districts");
+        setCardOpen(true);
+      }
+    };
+    window.addEventListener("districts-state", handler);
+    return () => window.removeEventListener("districts-state", handler);
+  }, []);
 
   return (
     <div className="flex min-h-0 flex-1">
-      <Rail
-        active={showStats ? "stats" : "map"}
-        onLayers={() => setShowLayers((v) => !v)}
-        onZones={() => setShowZones((v) => !v)}
-        onStats={() => setShowStats((v) => !v)}
-      />
-      <SidePanel onSelect={setSelected} selectedId={selected?.feature_id ?? null} />
-      <main className="relative min-w-0 flex-1">
+      <main className="relative min-w-0 flex-1 overflow-hidden">
         <MapLoader selected={selected} onSelect={setSelected} />
-        <div className="pointer-events-none absolute right-3 top-3 z-[1000] flex w-72 flex-col gap-2">
-          {showLayers && (
-            <div className="pointer-events-auto">
-              <LayersCard />
-            </div>
-          )}
-          <div className="pointer-events-auto">
-            <FeatureDetails feature={selected} onClose={() => setSelected(null)} />
-          </div>
-          {showZones && (
-            <div className="pointer-events-auto">
-              <ZonesCard />
-            </div>
-          )}
-          {showStats && (
-            <div className="pointer-events-auto rounded-lg border border-line bg-panel p-3 shadow-lg">
-              <h3 className="mb-2 text-sm font-semibold text-text">Stats</h3>
-              <p className="text-xs text-text-light">
-                {selected
-                  ? `Selected: ${String(selected.attributes.art_dtsch ?? selected.feature_id)}`
-                  : "Click a tree to see stats"}
-              </p>
-            </div>
-          )}
-        </div>
+        <RightCard
+          title="Digital Twin Berlin"
+          open={cardOpen}
+          onOpenChange={setCardOpen}
+          active={tab}
+          onChange={setTab}
+          tabs={[
+            {
+              id: "districts",
+              label: "Districts",
+              content: (
+                <DistrictList
+                  rows={districts.rows}
+                  selectedCode={districts.selectedCode}
+                  stage={districts.stage}
+                  onSelect={(code) =>
+                    window.dispatchEvent(
+                      new CustomEvent("districts-select", { detail: code })
+                    )
+                  }
+                  onBack={() => window.dispatchEvent(new Event("districts-back"))}
+                />
+              ),
+            },
+            {
+              id: "trees",
+              label: "Trees",
+              content: selected ? (
+                <FeatureDetails feature={selected} onClose={() => setSelected(null)} />
+              ) : (
+                <p className="text-sm" style={{ color: "#5b7189" }}>
+                  Click a tree on the map to see its details.
+                </p>
+              ),
+            },
+          ]}
+        />
       </main>
     </div>
   );

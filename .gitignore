@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.pyc
 .venv/
@@ -17,6 +17,9 @@ __pycache__/
 *.gpkg-shm
 *.gpkg-wal
 data/
+!web/public/data/
+!web/public/data/
+!web/public/data/
 
 # Unreal Engine (not part of this repo)
 Intermediate/
@@ -33,3 +36,9 @@ sql_scratch/
 
 # Law library has its own git history
 law_library/
+
+# Raw LoD2 data (large, source files for pipeline)
+data_pipeline/lod2_raw/
+
+# Local helper scripts (not part of repo)
+*.bat

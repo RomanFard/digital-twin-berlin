@@ -1,4 +1,4 @@
-export type StreetTreeAttributes = {
+﻿export type StreetTreeAttributes = {
   bezirk: string;
   hausnr: string;
   art_bot: string;
@@ -20,6 +20,8 @@ export type Feature = {
   color: string;
   attributes: Record<string, unknown>;
   last_updated: string;
+  _p?: string;
+  _r?: string;
 };
 
 export type StreetTreeFeature = Feature & {

@@ -1,5 +1,33 @@
 {
   "Metadata": {
     "title": "Digital Twin Berlin"
+  },
+  "Nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "research": "Research",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "digitalTwin": "Digital Twin & Research",
+    "urbanDesign": "Urban Design",
+    "architecture": "Architecture & Interior",
+    "productDesign": "Product Design",
+    "treeTwin": "Urban Digital Twin for Tree Protection",
+    "spatialApi": "Live Demo / Spatial API",
+    "unrealVisuals": "Unreal Engine Visuals",
+    "conceptNote": "Concept Note",
+    "geoSofia": "GeoSofia 2026",
+    "treeIdentity": "Identifiable Urban Trees",
+    "propertyAudit": "District 2 Property Audit, Hamedan",
+    "hadiPlans": "Hadi Plans of Azereh and Chenar Sofla",
+    "jorghanPlan": "Detailed Plan of Jorghan",
+    "municipalDesign": "Municipal Design Projects",
+    "fekrkade": "Fekrkade Hamedan",
+    "generator": "Gas-Powered Generator",
+    "viewAll": "View all {name}"
   }
 }

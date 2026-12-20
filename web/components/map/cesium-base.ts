@@ -1,0 +1,1 @@
+(globalThis as any).CESIUM_BASE_URL = "/cesium";

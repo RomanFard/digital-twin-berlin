@@ -3,11 +3,11 @@
 import dynamic from "next/dynamic";
 import type { Feature } from "@/types/tree";
 
-const MapView = dynamic(() => import("./MapView"), {
+const CesiumView = dynamic(() => import("./CesiumView"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full items-center justify-center">
-      <p className="text-sm text-text-light">Loading map...</p>
+      <p className="text-sm text-text-light">Loading Cesium...</p>
     </div>
   ),
 });
@@ -18,5 +18,5 @@ type Props = {
 };
 
 export default function MapLoader({ selected, onSelect }: Props) {
-  return <MapView selected={selected} onSelect={onSelect} />;
+  return <CesiumView onSelect={onSelect} />;
 }

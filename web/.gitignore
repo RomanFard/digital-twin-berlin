@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated from node_modules by scripts/copy-cesium-assets.mjs and copy-maplibre-worker.mjs
+/public/cesium/
+/public/maplibre/
+
+# Local scratch files
+/_features_sample.json
+/UI_NOTES.md
