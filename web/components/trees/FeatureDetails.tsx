@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import type { Feature } from "@/types/tree";
 import { PROTECTION_LABELS, REASON_TEXTS, CAVEAT } from "@/lib/protection-codes";
-
+const RULES_URL = "http://127.0.0.1:8001/api/rules/explain";
 const PROTECTION_URL = "http://127.0.0.1:8001/api/protection";
 
 
@@ -189,7 +189,72 @@ function Row({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
+function RootInfo({ featureId, species, crown }: { featureId: string; species: string; crown?: number | null }) {
+  const locale = useLocale();
+  const lang = locale === "de" ? "de" : locale === "fa" ? "fa" : "en";
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
+  const run = () => {
+    setLoading(true);
+    setError(false);
+    setData(null);
+    fetch(RULES_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        feature_id: featureId,
+        violation_type: "root_damage",
+        species,
+        language: lang,
+        standard_section: "4.10",
+        crown_diameter: crown ?? null,
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((d) => setData(d))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  };
+
+  return (
+    <div className="rounded border border-line bg-card-2 p-2 text-xs">
+      <button
+        onClick={run}
+        className="w-full rounded bg-accent px-2 py-1 text-xs font-medium text-white"
+      >
+        {loading ? "Analyzing..." : "AI Analyze Root"}
+      </button>
+      {error && <div className="mt-1 text-text-light">Root info not available</div>}
+      {data && (
+        <div className="mt-2 space-y-0.5">
+          {data.radius_m != null && <div>Radius: {Number(data.radius_m).toFixed(2)} m</div>}
+          {data.distance_m != null && <div>Distance: {Number(data.distance_m).toFixed(2)} m</div>}
+          {data.encroachment_m != null && <div>Encroachment: {Number(data.encroachment_m).toFixed(2)} m</div>}
+          {data.explanation && <div className="mt-1">{data.explanation}</div>}
+          {Array.isArray(data.references) && data.references.length > 0 && (
+            <details className="mt-2">
+              <summary className="cursor-pointer text-[11px] font-medium text-text-light">
+                Legal references ({data.references.length})
+              </summary>
+              <div className="mt-1 space-y-1">
+                {data.references.map((r: any, i: number) => (
+                  <div key={i} className="rounded bg-panel p-1.5 text-[11px]">
+                    <div className="font-semibold">
+                      {r.standard_id} Abschnitt {r.section}
+                    </div>
+                    <div className="text-text-light">{r.text}</div>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 export default function FeatureDetails({ feature, onClose }: Props) {
   if (!feature) return null;
 
@@ -220,7 +285,6 @@ export default function FeatureDetails({ feature, onClose }: Props) {
           ✕
         </button>
       </div>
-
       <SpeciesImage latin={String(a.art_bot ?? "")} genus={String(a.gattung ?? "")} />
 
       <div className="mb-1 flex items-center gap-2">
@@ -297,6 +361,17 @@ export default function FeatureDetails({ feature, onClose }: Props) {
             Tree Protection
           </div>
           <ProtectionInfo featureId={feature.feature_id} p={feature._p} r={feature._r} />
+        </div>
+
+        <div>
+          <div className="mb-1 text-[10px] font-semibold uppercase text-text-light">
+            Root / Encroachment
+          </div>
+          <RootInfo
+            featureId={feature.feature_id}
+            species={String(a.art_dtsch ?? "Unbekannt")}
+            crown={a.kronedurch ? Number(a.kronedurch) : null}
+          />
         </div>
 
         <div>

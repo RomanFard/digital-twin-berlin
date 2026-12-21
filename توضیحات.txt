@@ -1,0 +1,235 @@
+# Digital Twin Berlin — توضیح کامل پروژه
+
+## ۱. پروژه چیست؟
+
+**Digital Twin Berlin** یک سامانه‌ی «دوقلوی دیجیتال» برای داده‌های درختان شهری برلین است. هدف آن نمایش سه‌بعدی/نقشه‌ای درختان، ارزیابی **احتمال حفاظت قانونی** آن‌ها بر اساس قانون حفاظت از درختان برلین (BaumSchVO)، و توضیح **تخلف‌های ساخت‌وساز** (نفوذ به ناحیه ریشه) با استناد به **DIN 18920** است.
+
+پروژه از سه لایه تشکیل شده:
+1. **بک‌اند FastAPI + PostGIS** (`api/`) — داده، قوانین، حفاظت، توضیح با LLM.
+2. **خط لوله داده** (`data_pipeline/`, `scripts/`) — دانلود داده‌های رسمی برلین و ورود به دیتابیس.
+3. **فرانت‌اند Next.js + Cesium** (`web/`) — نمایش کره زمین → برلین → مناطق → درختان.
+
+---
+
+## ۲. ساختار پوشه‌ها
+
+```
+code/
+├── api/                    # FastAPI backend
+│   ├── main.py             # اپ اصلی + روت‌های /trees, /health, /sync/status
+│   ├── config.py           # تنظیمات DB, SRID, limits
+│   ├── database.py         # Connection pool (psycopg2)
+│   ├── queries.py          # SQL درختان (trees_current)
+│   ├── queries_features.py # SQL ویژگی‌ها + همپوشانی درخت/ساختمان
+│   ├── queries_zones.py    # SQL مناطق
+│   ├── queries_rules.py    # RAG: regulatory_chunks + pgvector
+│   ├── routes_features.py  # /api/layers, /api/features, /api/scene, /api/stats, /api/features/in-polygon
+│   ├── routes_zones.py     # CRUD مناطق + فعال‌سازی انحصاری
+│   ├── routes_rules.py     # /api/rules/explain (LLM + RAG)
+│   ├── routes_protection.py# طبقه‌بندی حفاظت درخت (BaumSchVO)
+│   ├── schemas*.py         # مدل‌های Pydantic
+│   └── debug_server.py     # uvicorn روی پورت 8001
+├── data_pipeline/          # دانلود و آماده‌سازی داده
+│   ├── download_strassenbaeume.py  # WFS درختان خیابانی (چانک 50k)
+│   ├── build_trees_per_bezirk.py   # JSON.gz به تفکیک منطقه برای فرانت
+│   └── lod2_to_geojson.py          # CityGML LoD2 → GeoJSON ساختمان‌ها
+├── law_library/            # کتابخانه قوانین BaumSchVO
+│   ├── berlin/rules/       # قوانین JSON
+│   ├── berlin/registers/   # register.csv (متن اصلی آلمانی)
+│   └── src/                # validate, compare, make_*_prompt, generate_non_rules, rules_report
+├── eval/                   # ارزیابی RAG
+│   ├── golden_v2.json      # ۴۵ سناریو (violation_outside, borderline, far, missing_crown, out_of_scope)
+│   ├── golden_dataset.json # سناریوهای محاسباتی + متنی + overlap
+│   ├── results_v2_*.csv    # خروجی B3 و B3ML
+│   ├── summary_v2.md       # خلاصه معیارها
+│   └── analyze_b3_vs_b3ml.py, check_results.py
+├── scripts/                # اسکریپت‌های ارزیابی (evaluate_*.py) و add_overlap_cases.py
+├── db/                     # مایگریشن‌ها
+├── web/                    # فرانت‌اند Next.js
+│   ├── src/app/page.tsx
+│   ├── src/components/map/CesiumView.tsx
+│   ├── src/components/map/MapLoader.tsx
+│   ├── src/components/map/DistrictList.tsx, DistrictTable.tsx
+│   ├── src/components/trees/FeatureDetails.tsx
+│   ├── src/components/layout/HomeClient.tsx, RightCard.tsx, SiteHeader.tsx
+│   ├── src/lib/protection-codes.ts
+│   ├── src/types/tree.ts
+│   ├── src/app/api/trees/[gem]/route.ts   # سرو فایل gzip هر منطقه
+│   └── scripts/copy-cesium-assets.mjs
+├── data/                   # داده دانلودشده (ایگنور)
+└── README.md
+```
+
+---
+
+## ۳. پایگاه‌داده (PostgreSQL + PostGIS + pgvector)
+
+نام دیتابیس: `trees_berlin` (کاربر `postgres`، محلی). SRID ذخیره: **25833** (UTM 33N برلین)، خروجی API: **4326** (WGS84).
+
+### جداول اصلی
+
+| جدول | نقش |
+|------|------|
+| `trees_current` | نمای فعلی درختان (tree_id, geom, art_dtsch, art_bot, stammumfg, baumhoehe, kronedurch, pflanzjahr, bezirk, deleted_at, last_updated) |
+| `trees_raw` | داده خام درختان پارکی (با art_gruppe, gattung) |
+| `street_trees_raw` | داده خام درختان خیابانی (+ strname, hausnr) |
+| `features` | لایه عمومی ویژگی‌ها (feature_id, type_code, geom, deleted_at) |
+| `feature_types` | انواع ویژگی (code, name_fa/en/de, icon, color, geometry_type, source_url, is_active) |
+| `feature_attributes` | مدل EAV: (feature_id, attr_name, attr_value) |
+| `buildings` | ساختمان‌ها (geom) — از LoD2 |
+| `zones` | مناطق (zone_id, name, polygon, filters, rules, is_active) |
+| `regulatory_chunks` | قطعات قانون (standard_id, version, section, text, embedding, embedding_ml) |
+| `violation_mapping` | نگاشت violation_type ↔ section/standard_id + priority |
+| `rule_explanations` | کش توضیحات LLM (feature_id, violation_type, explanation, model_version, language) |
+| `sync_log` | لاگ همگام‌سازی (records_read/inserted/updated/deleted) |
+
+---
+
+## ۴. API Endpoints
+
+### درختان (`main.py`)
+- `GET /` — پیام معرفی + `/docs`
+- `GET /health` — تعداد درختان
+- `GET /trees?limit&offset&min_lon...` — لیست با فیلتر bbox
+- `GET /trees/{tree_id}` — یک درخت
+- `GET /sync/status` — آخرین sync
+
+### ویژگی‌ها (`routes_features.py`, prefix `/api`)
+- `GET /api/layers` — انواع ویژگی
+- `GET /api/features?types=a,b&bbox&strname&limit&offset`
+- `GET /api/features/{feature_id}`
+- `GET /api/scene?types&bbox&limit` — صحنه برای Unreal (features + bbox + total_count)
+- `GET /api/stats` — آمار active/deleted/total هر نوع
+- `GET /api/stats/bezirk?type_code=tree`
+- `POST /api/features/in-polygon` — ویژگی‌های داخل GeoJSON polygon (shapely → WKT → PostGIS)
+
+### مناطق (`routes_zones.py`, prefix `/api/zones`)
+- `GET /active/scene` — Zone فعال + ویژگی‌هایش (برای Unreal)
+- `GET /`, `GET /{id}`, `POST /`, `PUT /{id}`, `DELETE /{id}`
+- `GET /{id}/scene`
+- `PUT /{id}/activate` — فعال‌سازی انحصاری (بقیه غیرفعال)
+
+### قوانین (`routes_rules.py`)
+- `POST /api/rules/explain` — ورودی: `feature_id, violation_type, species, language(de/en/fa), standard_section, skip_cache`
+  - محاسبه `radius_m = kronedurch/2 + 1.5`
+  - فاصله تا نزدیک‌ترین ساختمان (`ST_Distance` + `LATERAL ... ORDER BY geom <-> t.geom LIMIT 1`) + `ST_Contains`
+  - `encroachment_m = max(0, radius_m - distance_m)`
+  - کش در `rule_explanations`
+  - اگر `distance >= radius` و بیرون ساختمان → پاسخ قاعده‌محور بدون LLM
+  - وگرنه RAG از `regulatory_chunks` + Groq (`openai/gpt-oss-120b`) + اعتبارسنجی (طول 10..80 کلمه، ارجاع DIN، زبان)
+
+### حفاظت (`routes_protection.py`)
+- `GET /api/protection/{feature_id}` — `street_tree:...` یا `tree:...`
+- منطق `classify(art_gruppe, art_bot, gattung, stammumfg)`:
+  - آستانه **80 cm** (`THRESHOLD_CM`)
+  - `Nadelbäume`: فقط `Pinus sylvestris` ≥80 → protected
+  - `Obstbäume/Großsträucher/Sträucher`: فقط `Juglans regia` یا `Corylus colurna` ≥80 → protected
+  - `Laubbäume`: جنس `malus/prunus/pyrus` → unclear؛ ≥80 → protected
+  - داده ناقص → unclear
+  - خروجی: `label` (`likely_protected` / `likely_not_protected` / `unclear`) + `reason` + `caveat`
+
+---
+
+## ۵. موتور RAG و ارزیابی
+
+### RAG (`queries_rules.py`)
+- مدل embedding: `all-MiniLM-L6-v2` (B3) و `paraphrase-multilingual-MiniLM-L12-v2` (B3ML)
+- Hybrid search: `JOIN violation_mapping` + فیلتر `violation_type` + `section` + مرتب‌سازی `1 - (embedding <=> query) DESC, priority ASC`
+- pgvector (`<=>`, `%s::vector`)
+
+### ارزیابی (`eval/`, `scripts/`)
+- **B0**: بدون excerpt
+- **B1**: همه chunkها
+- **B3**: embedding قدیمی (`all-MiniLM-L6-v2`)
+- **B3ML**: embedding جدید چندزبانه (`embedding_ml`)
+- معیارها: `citation_valid`, `fabricated_number_rate`, `parse_failure_rate`, `avg_prompt_tokens`, `verdict_accuracy` به تفکیک دسته
+- `golden_v2.json`: دسته‌های `violation_outside`, `borderline`, `far`, `missing_crown`, `out_of_scope` با `expected_verdict`
+
+### نتایج `summary_v2.md`
+- verdict_accuracy در همه دسته‌ها تقریباً یکسان بین B0/B1/B3 (چون verdict از `encroachment_m` تعیین می‌شود نه excerpt)
+- B0 ارزان‌ترین (422 token)؛ B1 گران‌ترین (1969 token)؛ B3 متوسط (535 token)
+
+---
+
+## ۶. کتابخانه قوانین (`law_library/`)
+
+- `register.csv`: منبع حقیقت (id, clause, original_german, class, notes)
+- `rules/*.json`: قوانین ساختاریافته (id, register_id, clause, text_de, class, logic, depends_on, open_issues)
+- `validate_rules.py`: JSON Schema + تطبیق با register (class, clause, text_de) + بررسی depends_on
+- `compare_conversion.py`: مقایسه conversion خودکار با gold (class مشتق از logic، type، depends_on)
+- `make_conversion_prompt.py`: ساخت پرامپت LLM برای تبدیل متن به logic (حذف نمونه‌های gold از فرمت)
+- `make_rater_prompt.py`: پرامپت ارزیاب دوم برای توافق بین‌ارزیاب
+- `compare_raters.py`: Cohen's kappa + لیست اختلاف‌ها
+- `generate_non_rules.py`: تولید قوانین `class=Non` از register
+- `rules_report.py`: گزارش پوشش به تفکیک class
+- `berlin/src/find_documents.py`: جستجوی مدارک PLU/B-Plan در WFS برلین
+- `berlin/src/clean_conversion_prompt.py`: حذف متادیتای gold از سند
+- `make_eval_sheet.py`: نمونه‌گیری تصادفی (seed=42) از borderline + controls برای ارزیابی
+
+---
+
+## ۷. خط لوله داده
+
+- `download_strassenbaeume.py`: WFS `gdi.berlin.de/services/wfs/baumbestand` لایه `baumbestand:strassenbaeume`، ~435k رکورد، چانک 50k با `ogr2ogr` (QGIS)، ادغام در `strassenbaeume_full.gpkg`
+- `build_trees_per_bezirk.py`: برای هر `gem`، داده `trees_raw` و `street_trees_raw` را می‌گیرد، با `point_in_polygon` روی `bezirke.geojson` فیلتر می‌کند، `classify` را اعمال می‌کند و `web/public/data/trees/{gem}.json.gz` می‌نویسد (فیلدهای کوتاه: `i,k,c,a,p,r`)
+- `lod2_to_geojson.py`: CityGML LoD2 → GeoJSON ساختمان‌ها (measuredHeight, GroundSurface, roofType) با `pyproj` (25833→4326)
+
+---
+
+## ۸. فرانت‌اند (`web/`)
+
+- **Next.js 16 + React 19 + Cesium 1.148 + Resium + next-intl (de/en/fa) + Tailwind 4**
+- `page.tsx` → `SiteHeader` + `HomeClient`
+- `HomeClient`: مدیریت `selected`, `tab` (districts/trees), `cardOpen`, `districts` state؛ ارتباط با `CesiumView` از طریق CustomEvent (`districts-state`, `districts-select`, `districts-back`)
+- `MapLoader` → dynamic import `CesiumView` (ssr:false)
+- `CesiumView`:
+  - مراحل: `globe` → `city` (برلین) → `district` (یک منطقه)
+  - WMS `truedop_2022` از `gdi.berlin.de` با `colorToAlpha`
+  - `bezirke.geojson` → `GeoJsonDataSource` + رنگ‌بندی پالت
+  - کلیک روی مارکر برلین → `city`؛ کلیک روی منطقه → `district` + `applyFocus` (ماسک مشکی + خط دور) + `flyToBounds`
+  - بارگذاری درختان: `loadTreesFromFile` از `/api/trees/{gem}` (gzip با `DecompressionStream`) → `PointPrimitiveCollection`
+  - کلیک روی درخت → `setTree` + `onSelect`؛ پنل شناور با `SceneTransforms.worldToWindowCoordinates`
+  - نمایش `PROTECTION_LABELS` و `REASON_TEXTS` از `_p`/`_r`
+- `FeatureDetails`: جزئیات درخت + `ProtectionInfo` (fetch `/api/protection/{id}` یا استفاده از `_p`/`_r`) + باز کردن متن `baumschvo_par2.txt` + تصویر گونه از Wikipedia (`SpeciesImage` با cache)
+- `RightCard`: کارت کناری دسکتاپ + bottom sheet موبایل با drag (expand/collapse/close)
+- `DistrictList` / `DistrictTable`: لیست مناطق با رنگ و مساحت
+- `protection-codes.ts`: `PROTECTION_LABELS`, `REASON_TEXTS`, `CAVEAT` سه‌زبانه
+- `api/trees/[gem]/route.ts`: سرو `{gem}.json.gz.bin` با `Content-Type: application/octet-stream` و cache immutable
+
+---
+
+## ۹. اجرا
+
+- `START_EVERYTHING.bat` — اجرای همه
+- `run_api.bat` / `start_dev.bat`
+- `import_to_db.bat`
+- رمز DB: `DB_PASSWORD` یا `getpass`
+- API روی `http://127.0.0.1:8001` (debug_server) — فرانت به همین آدرس fetch می‌کند
+- کلید Groq: `GROQ_API_KEY`
+- توکن Cesium: `NEXT_PUBLIC_CESIUM_ION_TOKEN`
+
+---
+
+## ۱۰. قواعد پروژه
+
+- قانون جدید اول در `law_library` ساخته و با `validate_rules.py` اعتبارسنجی شود، بعد API/سایت از آن استفاده کند.
+- `verdict` در ارزیابی **فقط** از `encroachment_m` تعیین می‌شود (نه از excerpt).
+- `class` قانون از `logic` مشتق می‌شود (`derived_class`: None→Non، discretion→Partially، external→Context-Dependent، وگرنه Fully).
+- حفاظت درخت = آستانه 80cm + استثناهای گونه‌ای؛ خروجی همیشه `caveat` دارد («نظر حقوقی نیست»).
+- فاصله/نفوذ: `radius = kronedurch/2 + 1.5m`، `encroachment = max(0, radius - distance)`.
+
+---
+
+## ۱۱. جریان‌های کلیدی
+
+**جریان ۱ — نمایش درخت روی نقشه:**
+`bezirke.geojson` → کلیک منطقه → `/api/trees/{gem}` (gzip) → نقاط درخت → کلیک → `FeatureDetails` + `/api/protection/{id}`
+
+**جریان ۲ — توضیح تخلف:**
+`POST /api/rules/explain` → محاسبه radius/distance/encroachment از DB → کش → (اگر لازم) RAG از `regulatory_chunks` → Groq → اعتبارسنجی → ذخیره در `rule_explanations`
+
+**جریان ۳ — ساخت کتابخانه قوانین:**
+`register.csv` → `make_conversion_prompt` → LLM → `rules.json` → `validate_rules` → `compare_conversion` (با gold) → `rules_report`
+
+**جریان ۴ — ارزیابی:**
+`golden_v2.json` → `evaluate_v2.py` (B3/B3ML) → `results_v2_*.csv` → `analyze_b3_vs_b3ml.py` → `summary_v2.md`
