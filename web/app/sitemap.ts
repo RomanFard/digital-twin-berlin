@@ -1,36 +1,34 @@
-import type { MetadataRoute } from 'next';
-import { routing } from '@/i18n/routing';
-import { projects } from '@/data/projects';
-import { projectDetailComponents } from '@/components/projects/detail';
+import type { MetadataRoute } from "next";
 
-const BASE_URL = 'https://roman-fard.vercel.app';
-
-const staticPaths = [
-  '',
-  '/about',
-  '/projects',
-  '/research',
-  '/services',
-  '/contact',
-  '/imprint',
-  '/privacy',
-];
+const BASE_URL = "https://digital-twin-berlin.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    ...staticPaths,
-    ...projects
-      .filter((p) => p.slug in projectDetailComponents)
-      .map((p) => `/projects/${p.slug}`),
-  ];
+  const now = new Date();
 
-  return paths.map((path) => ({
-    url: `${BASE_URL}/${routing.defaultLocale}${path}`,
-    lastModified: new Date(),
-    alternates: {
-      languages: Object.fromEntries(
-        routing.locales.map((locale) => [locale, `${BASE_URL}/${locale}${path}`])
-      ),
+  return [
+    {
+      url: `${BASE_URL}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
     },
-  }));
+    {
+      url: `${BASE_URL}/de`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/en`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/fa`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+  ];
 }
