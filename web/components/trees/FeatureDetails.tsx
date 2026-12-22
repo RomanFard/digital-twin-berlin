@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import type { Feature } from "@/types/tree";
 import { PROTECTION_LABELS, REASON_TEXTS, CAVEAT } from "@/lib/protection-codes";
-const RULES_URL = "http://127.0.0.1:8001/api/rules/explain";
-const PROTECTION_URL = "http://127.0.0.1:8001/api/protection";
+const RULES_URL = "/api/rules/explain";
+const PROTECTION_URL = "/api/protection";
 
 
 function ProtectionInfo({ featureId, p, r }: { featureId: string; p?: string; r?: string }) {

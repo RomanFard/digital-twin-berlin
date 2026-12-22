@@ -3,9 +3,13 @@
 # ============================================
 
 # Database
-DB_HOST = "localhost"
-DB_NAME = "trees_berlin"
-DB_USER = "postgres"
+import os
+
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_NAME = os.environ.get("DB_NAME", "trees_berlin")
+DB_USER = os.environ.get("DB_USER", "postgres")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+DB_PORT = os.environ.get("DB_PORT", "5432")
 DB_POOL_MIN = 1
 DB_POOL_MAX = 10
 

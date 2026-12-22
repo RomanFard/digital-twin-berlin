@@ -42,3 +42,6 @@ data_pipeline/lod2_raw/
 
 # Local helper scripts (not part of repo)
 *.bat
+# Local dump / temp files
+dump*.sql
+req.json
