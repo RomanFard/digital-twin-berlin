@@ -1,9 +1,10 @@
 from database import get_connection
-from sentence_transformers import SentenceTransformer
 
-# لود کردن مدل در سطح ماژول (یک بار)
-print("Loading embedding model for queries...")
-model = SentenceTransformer('all-MiniLM-L6-v2')
+# مدل موقتاً غیرفعال شد برای تست در Vercel
+# from sentence_transformers import SentenceTransformer
+# print("Loading embedding model for queries...")
+# model = SentenceTransformer('all-MiniLM-L6-v2')
+model = None
 
 def get_regulatory_chunks(violation_type: str, query_text: str = None, limit: int = 3, standard_section: str = None):
     """
@@ -14,8 +15,9 @@ def get_regulatory_chunks(violation_type: str, query_text: str = None, limit: in
         with conn.cursor() as cur:
             # تولید بردار برای query_text (اگر ارائه شده باشد)
             query_embedding = None
-            if query_text:
-                query_embedding = model.encode(query_text, normalize_embeddings=True).tolist()
+            # موقتاً غیرفعال برای تست
+            # if query_text:
+            #     query_embedding = model.encode(query_text, normalize_embeddings=True).tolist()
 
             # کوئری پایه با JOIN و فیلتر قانونی
             query = """
