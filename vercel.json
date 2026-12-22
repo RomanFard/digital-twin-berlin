@@ -9,6 +9,9 @@
     }
   },
   "rewrites": [
+    { "source": "/api/trees/(.*)", "destination": { "service": "frontend" } },
+    { "source": "/api/rules/(.*)", "destination": { "service": "backend" } },
+    { "source": "/api/protection/(.*)", "destination": { "service": "backend" } },
     { "source": "/api/(.*)", "destination": { "service": "backend" } },
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
