@@ -4,8 +4,8 @@
       "root": "web/"
     },
     "backend": {
-      "root": ".",
-      "entrypoint": "api/main:app"
+      "root": "api/",
+      "entrypoint": "main:app"
     }
   },
   "rewrites": [
