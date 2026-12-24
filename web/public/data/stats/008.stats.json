@@ -1,0 +1,22 @@
+{
+  "gem": "008",
+  "namgem": "Neukölln",
+  "total": 57777,
+  "by_label": {
+    "protected": 39655,
+    "not_protected": 15687,
+    "unclear": 2435
+  },
+  "by_reason": {
+    "B00": 13234,
+    "B80": 39377,
+    "C00": 2303,
+    "F00": 124,
+    "GF": 2126,
+    "NC": 290,
+    "NG": 19,
+    "W00": 26,
+    "W80": 278
+  },
+  "unmatched": 104
+}

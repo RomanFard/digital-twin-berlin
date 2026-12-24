@@ -1,0 +1,23 @@
+{
+  "gem": "012",
+  "namgem": "Reinickendorf",
+  "total": 90851,
+  "by_label": {
+    "protected": 58872,
+    "not_protected": 28373,
+    "unclear": 3606
+  },
+  "by_reason": {
+    "B00": 22816,
+    "B80": 55457,
+    "C00": 4651,
+    "F00": 201,
+    "GF": 1854,
+    "NC": 1746,
+    "NG": 1,
+    "PV": 5,
+    "W00": 705,
+    "W80": 3415
+  },
+  "unmatched": 18
+}

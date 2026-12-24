@@ -1,0 +1,21 @@
+{
+  "gem": "001",
+  "namgem": "Mitte",
+  "total": 67698,
+  "by_label": {
+    "protected": 46306,
+    "not_protected": 19306,
+    "unclear": 2086
+  },
+  "by_reason": {
+    "B00": 17696,
+    "B80": 46234,
+    "C00": 1390,
+    "F00": 178,
+    "GF": 1802,
+    "NC": 284,
+    "W00": 42,
+    "W80": 72
+  },
+  "unmatched": 8
+}

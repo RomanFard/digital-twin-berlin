@@ -1,0 +1,22 @@
+{
+  "gem": "002",
+  "namgem": "Friedrichshain-Kreuzberg",
+  "total": 41648,
+  "by_label": {
+    "protected": 24820,
+    "not_protected": 14817,
+    "unclear": 2011
+  },
+  "by_reason": {
+    "B00": 13527,
+    "B80": 24805,
+    "C00": 1029,
+    "F00": 240,
+    "GF": 1951,
+    "NC": 59,
+    "PV": 1,
+    "W00": 21,
+    "W80": 15
+  },
+  "unmatched": 120
+}

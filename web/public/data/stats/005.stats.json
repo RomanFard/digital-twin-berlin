@@ -1,0 +1,23 @@
+{
+  "gem": "005",
+  "namgem": "Spandau",
+  "total": 74603,
+  "by_label": {
+    "protected": 44967,
+    "not_protected": 21278,
+    "unclear": 8358
+  },
+  "by_reason": {
+    "B00": 18899,
+    "B80": 42943,
+    "C00": 1673,
+    "F00": 175,
+    "GF": 1888,
+    "NC": 387,
+    "NG": 6075,
+    "PV": 8,
+    "W00": 531,
+    "W80": 2024
+  },
+  "unmatched": 156
+}

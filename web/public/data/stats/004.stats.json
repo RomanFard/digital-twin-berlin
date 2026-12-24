@@ -1,0 +1,23 @@
+{
+  "gem": "004",
+  "namgem": "Charlottenburg-Wilmersdorf",
+  "total": 88020,
+  "by_label": {
+    "protected": 60760,
+    "not_protected": 25299,
+    "unclear": 1961
+  },
+  "by_reason": {
+    "B00": 22001,
+    "B80": 58254,
+    "C00": 2692,
+    "F00": 137,
+    "GF": 1254,
+    "NC": 624,
+    "NG": 80,
+    "PV": 3,
+    "W00": 469,
+    "W80": 2506
+  },
+  "unmatched": 738
+}

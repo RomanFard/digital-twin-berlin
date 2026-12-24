@@ -1,0 +1,23 @@
+{
+  "gem": "007",
+  "namgem": "Tempelhof-Schöneberg",
+  "total": 62310,
+  "by_label": {
+    "protected": 41112,
+    "not_protected": 18650,
+    "unclear": 2548
+  },
+  "by_reason": {
+    "B00": 14645,
+    "B80": 40698,
+    "C00": 3798,
+    "F00": 134,
+    "GF": 2413,
+    "NC": 73,
+    "NG": 61,
+    "PV": 1,
+    "W00": 73,
+    "W80": 414
+  },
+  "unmatched": 24
+}

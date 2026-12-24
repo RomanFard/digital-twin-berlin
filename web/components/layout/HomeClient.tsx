@@ -6,6 +6,7 @@ import MapLoader from "@/components/map/MapLoader";
 import FeatureDetails from "@/components/trees/FeatureDetails";
 import RightCard from "@/components/layout/RightCard";
 import DistrictList from "@/components/map/DistrictList";
+import StatsPanel from "@/components/stats/StatsPanel";
 import type { Row } from "@/components/map/DistrictTable";
 
 type DistrictsState = {
@@ -82,6 +83,11 @@ export default function HomeClient() {
                   Click a tree on the map to see its details.
                 </p>
               ),
+            },
+            {
+              id: "stats",
+              label: "Stats",
+              content: <StatsPanel />,
             },
           ]}
         />

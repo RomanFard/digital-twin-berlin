@@ -1,0 +1,23 @@
+{
+  "gem": "010",
+  "namgem": "Marzahn-Hellersdorf",
+  "total": 96944,
+  "by_label": {
+    "protected": 53612,
+    "not_protected": 36953,
+    "unclear": 6379
+  },
+  "by_reason": {
+    "B00": 34104,
+    "B80": 53421,
+    "C00": 2066,
+    "F00": 686,
+    "GF": 5765,
+    "NC": 503,
+    "NG": 109,
+    "PV": 2,
+    "W00": 97,
+    "W80": 191
+  },
+  "unmatched": 34
+}

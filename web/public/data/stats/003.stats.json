@@ -1,0 +1,23 @@
+{
+  "gem": "003",
+  "namgem": "Pankow",
+  "total": 99553,
+  "by_label": {
+    "protected": 59642,
+    "not_protected": 31970,
+    "unclear": 7941
+  },
+  "by_reason": {
+    "B00": 28556,
+    "B80": 59056,
+    "C00": 2853,
+    "F00": 429,
+    "GF": 5051,
+    "NC": 2824,
+    "NG": 64,
+    "PV": 2,
+    "W00": 132,
+    "W80": 586
+  },
+  "unmatched": 8
+}

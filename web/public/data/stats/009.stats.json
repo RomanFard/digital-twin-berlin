@@ -1,0 +1,22 @@
+{
+  "gem": "009",
+  "namgem": "Treptow-Köpenick",
+  "total": 78279,
+  "by_label": {
+    "protected": 44051,
+    "not_protected": 32226,
+    "unclear": 2002
+  },
+  "by_reason": {
+    "B00": 29051,
+    "B80": 41720,
+    "C00": 1546,
+    "F00": 491,
+    "GF": 1901,
+    "NC": 23,
+    "NG": 78,
+    "W00": 1138,
+    "W80": 2331
+  },
+  "unmatched": 16
+}

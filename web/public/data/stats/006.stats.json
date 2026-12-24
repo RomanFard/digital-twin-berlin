@@ -1,0 +1,23 @@
+{
+  "gem": "006",
+  "namgem": "Steglitz-Zehlendorf",
+  "total": 115419,
+  "by_label": {
+    "protected": 75280,
+    "not_protected": 32239,
+    "unclear": 7900
+  },
+  "by_reason": {
+    "B00": 25435,
+    "B80": 71159,
+    "C00": 6415,
+    "F00": 186,
+    "GF": 3259,
+    "NC": 4599,
+    "NG": 41,
+    "PV": 1,
+    "W00": 203,
+    "W80": 4121
+  },
+  "unmatched": 5
+}

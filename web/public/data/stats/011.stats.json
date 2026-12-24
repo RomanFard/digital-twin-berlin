@@ -1,0 +1,22 @@
+{
+  "gem": "011",
+  "namgem": "Lichtenberg",
+  "total": 81913,
+  "by_label": {
+    "protected": 42331,
+    "not_protected": 34740,
+    "unclear": 4842
+  },
+  "by_reason": {
+    "B00": 32107,
+    "B80": 42107,
+    "C00": 2014,
+    "F00": 422,
+    "GF": 4428,
+    "NC": 411,
+    "PV": 3,
+    "W00": 197,
+    "W80": 224
+  },
+  "unmatched": 3
+}

@@ -1,0 +1,244 @@
+{
+  "total": 955015,
+  "by_label": {
+    "protected": 591408,
+    "not_protected": 311538,
+    "unclear": 52069
+  },
+  "by_reason": {
+    "B00": 272071,
+    "B80": 575231,
+    "C00": 32430,
+    "F00": 3403,
+    "GF": 33692,
+    "NC": 11823,
+    "NG": 6528,
+    "PV": 26,
+    "W00": 3634,
+    "W80": 16177
+  },
+  "by_bezirk": {
+    "001": {
+      "namgem": "Mitte",
+      "total": 67698,
+      "protected": 46306,
+      "not_protected": 19306,
+      "unclear": 2086,
+      "by_reason": {
+        "B00": 17696,
+        "B80": 46234,
+        "C00": 1390,
+        "F00": 178,
+        "GF": 1802,
+        "NC": 284,
+        "W00": 42,
+        "W80": 72
+      }
+    },
+    "002": {
+      "namgem": "Friedrichshain-Kreuzberg",
+      "total": 41648,
+      "protected": 24820,
+      "not_protected": 14817,
+      "unclear": 2011,
+      "by_reason": {
+        "B00": 13527,
+        "B80": 24805,
+        "C00": 1029,
+        "F00": 240,
+        "GF": 1951,
+        "NC": 59,
+        "PV": 1,
+        "W00": 21,
+        "W80": 15
+      }
+    },
+    "003": {
+      "namgem": "Pankow",
+      "total": 99553,
+      "protected": 59642,
+      "not_protected": 31970,
+      "unclear": 7941,
+      "by_reason": {
+        "B00": 28556,
+        "B80": 59056,
+        "C00": 2853,
+        "F00": 429,
+        "GF": 5051,
+        "NC": 2824,
+        "NG": 64,
+        "PV": 2,
+        "W00": 132,
+        "W80": 586
+      }
+    },
+    "004": {
+      "namgem": "Charlottenburg-Wilmersdorf",
+      "total": 88020,
+      "protected": 60760,
+      "not_protected": 25299,
+      "unclear": 1961,
+      "by_reason": {
+        "B00": 22001,
+        "B80": 58254,
+        "C00": 2692,
+        "F00": 137,
+        "GF": 1254,
+        "NC": 624,
+        "NG": 80,
+        "PV": 3,
+        "W00": 469,
+        "W80": 2506
+      }
+    },
+    "005": {
+      "namgem": "Spandau",
+      "total": 74603,
+      "protected": 44967,
+      "not_protected": 21278,
+      "unclear": 8358,
+      "by_reason": {
+        "B00": 18899,
+        "B80": 42943,
+        "C00": 1673,
+        "F00": 175,
+        "GF": 1888,
+        "NC": 387,
+        "NG": 6075,
+        "PV": 8,
+        "W00": 531,
+        "W80": 2024
+      }
+    },
+    "006": {
+      "namgem": "Steglitz-Zehlendorf",
+      "total": 115419,
+      "protected": 75280,
+      "not_protected": 32239,
+      "unclear": 7900,
+      "by_reason": {
+        "B00": 25435,
+        "B80": 71159,
+        "C00": 6415,
+        "F00": 186,
+        "GF": 3259,
+        "NC": 4599,
+        "NG": 41,
+        "PV": 1,
+        "W00": 203,
+        "W80": 4121
+      }
+    },
+    "007": {
+      "namgem": "Tempelhof-Schöneberg",
+      "total": 62310,
+      "protected": 41112,
+      "not_protected": 18650,
+      "unclear": 2548,
+      "by_reason": {
+        "B00": 14645,
+        "B80": 40698,
+        "C00": 3798,
+        "F00": 134,
+        "GF": 2413,
+        "NC": 73,
+        "NG": 61,
+        "PV": 1,
+        "W00": 73,
+        "W80": 414
+      }
+    },
+    "008": {
+      "namgem": "Neukölln",
+      "total": 57777,
+      "protected": 39655,
+      "not_protected": 15687,
+      "unclear": 2435,
+      "by_reason": {
+        "B00": 13234,
+        "B80": 39377,
+        "C00": 2303,
+        "F00": 124,
+        "GF": 2126,
+        "NC": 290,
+        "NG": 19,
+        "W00": 26,
+        "W80": 278
+      }
+    },
+    "009": {
+      "namgem": "Treptow-Köpenick",
+      "total": 78279,
+      "protected": 44051,
+      "not_protected": 32226,
+      "unclear": 2002,
+      "by_reason": {
+        "B00": 29051,
+        "B80": 41720,
+        "C00": 1546,
+        "F00": 491,
+        "GF": 1901,
+        "NC": 23,
+        "NG": 78,
+        "W00": 1138,
+        "W80": 2331
+      }
+    },
+    "010": {
+      "namgem": "Marzahn-Hellersdorf",
+      "total": 96944,
+      "protected": 53612,
+      "not_protected": 36953,
+      "unclear": 6379,
+      "by_reason": {
+        "B00": 34104,
+        "B80": 53421,
+        "C00": 2066,
+        "F00": 686,
+        "GF": 5765,
+        "NC": 503,
+        "NG": 109,
+        "PV": 2,
+        "W00": 97,
+        "W80": 191
+      }
+    },
+    "011": {
+      "namgem": "Lichtenberg",
+      "total": 81913,
+      "protected": 42331,
+      "not_protected": 34740,
+      "unclear": 4842,
+      "by_reason": {
+        "B00": 32107,
+        "B80": 42107,
+        "C00": 2014,
+        "F00": 422,
+        "GF": 4428,
+        "NC": 411,
+        "PV": 3,
+        "W00": 197,
+        "W80": 224
+      }
+    },
+    "012": {
+      "namgem": "Reinickendorf",
+      "total": 90851,
+      "protected": 58872,
+      "not_protected": 28373,
+      "unclear": 3606,
+      "by_reason": {
+        "B00": 22816,
+        "B80": 55457,
+        "C00": 4651,
+        "F00": 201,
+        "GF": 1854,
+        "NC": 1746,
+        "NG": 1,
+        "PV": 5,
+        "W00": 705,
+        "W80": 3415
+      }
+    }
+  }
+}
