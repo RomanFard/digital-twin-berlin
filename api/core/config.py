@@ -34,3 +34,4 @@ DEFAULT_BBOX = {
 
 # فقط درخت‌های این محدوده رو برگردون (اختیاری)
 ENFORCE_BBOX = False  # اگه True بشه، همیشه Bounding Box الزامی می‌شه
+DB_SSLMODE = os.environ.get("DB_SSLMODE", "require")

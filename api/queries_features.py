@@ -1,7 +1,7 @@
-"""
+﻿"""
 Generic queries for all feature types
 """
-from config import OUTPUT_SRID
+from core.config import OUTPUT_SRID
 
 
 def get_all_types_query():
@@ -184,13 +184,13 @@ def get_features_in_polygon_query(polygon_wkt, type_codes=None, limit=1000, offs
     return query, params
 def get_tree_overlap_query():
     """
-    محاسبه میزان همپوشانی دایره حفاظت درخت با ساختمان‌های اطراف.
-    پارامتر ورودی: tree_id (int)
-    خروجی: یک ستون به نام overlap_amount (float بین 0 تا 1)
+    ظ…ط­ط§ط³ط¨ظ‡ ظ…غŒط²ط§ظ† ظ‡ظ…ظ¾ظˆط´ط§ظ†غŒ ط¯ط§غŒط±ظ‡ ط­ظپط§ط¸طھ ط¯ط±ط®طھ ط¨ط§ ط³ط§ط®طھظ…ط§ظ†â€Œظ‡ط§غŒ ط§ط·ط±ط§ظپ.
+    ظ¾ط§ط±ط§ظ…طھط± ظˆط±ظˆط¯غŒ: tree_id (int)
+    ط®ط±ظˆط¬غŒ: غŒع© ط³طھظˆظ† ط¨ظ‡ ظ†ط§ظ… overlap_amount (float ط¨غŒظ† 0 طھط§ 1)
     """
     return """
         WITH tree_data AS (
-            -- 1. دریافت هندسه درخت و محیط تنه (stammumfg)
+            -- 1. ط¯ط±غŒط§ظپطھ ظ‡ظ†ط¯ط³ظ‡ ط¯ط±ط®طھ ظˆ ظ…ط­غŒط· طھظ†ظ‡ (stammumfg)
             SELECT 
                 f.geom,
                 COALESCE(
@@ -205,7 +205,7 @@ def get_tree_overlap_query():
             WHERE f.feature_id = %s
         ),
         protection_zone AS (
-            -- 2. محاسبه شعاع حفاظت و ساخت دایره
+            -- 2. ظ…ط­ط§ط³ط¨ظ‡ ط´ط¹ط§ط¹ ط­ظپط§ط¸طھ ظˆ ط³ط§ط®طھ ط¯ط§غŒط±ظ‡
             SELECT 
                 geom,
                 ST_Buffer(
@@ -216,7 +216,7 @@ def get_tree_overlap_query():
             FROM tree_data
         ),
         overlap_calc AS (
-            -- 3. محاسبه مساحت تقاطع
+            -- 3. ظ…ط­ط§ط³ط¨ظ‡ ظ…ط³ط§ط­طھ طھظ‚ط§ط·ط¹
             SELECT 
                 ST_Area(pz.buffer_geom) AS tree_area,
                 COALESCE(SUM(ST_Area(ST_Intersection(pz.buffer_geom, b.geom))), 0) AS overlap_area
@@ -224,7 +224,7 @@ def get_tree_overlap_query():
             LEFT JOIN buildings b ON ST_Intersects(pz.buffer_geom, b.geom)
             GROUP BY pz.buffer_geom
         )
-        -- 4. محاسبه نسبت (بین 0 و 1)
+        -- 4. ظ…ط­ط§ط³ط¨ظ‡ ظ†ط³ط¨طھ (ط¨غŒظ† 0 ظˆ 1)
         SELECT 
             CASE 
                 WHEN tree_area > 0 THEN LEAST(overlap_area / tree_area, 1.0)

@@ -1,14 +1,14 @@
-"""
+﻿"""
 SQL Queries for Trees API
-همه کوئری‌ها اینجا متمرکز شدن که تغییرشون راحت باشه
+ظ‡ظ…ظ‡ ع©ظˆط¦ط±غŒâ€Œظ‡ط§ ط§غŒظ†ط¬ط§ ظ…طھظ…ط±ع©ط² ط´ط¯ظ† ع©ظ‡ طھط؛غŒغŒط±ط´ظˆظ† ط±ط§ط­طھ ط¨ط§ط´ظ‡
 """
 
-from config import SOURCE_SRID, OUTPUT_SRID
+from core.config import SOURCE_SRID, OUTPUT_SRID
 
 # ============================================
 # Base SELECT Fields
 # ============================================
-# اگه خواستی فیلد اضافه/کم کنی، فقط اینجا رو عوض کن
+# ط§ع¯ظ‡ ط®ظˆط§ط³طھغŒ ظپغŒظ„ط¯ ط§ط¶ط§ظپظ‡/ع©ظ… ع©ظ†غŒطŒ ظپظ‚ط· ط§غŒظ†ط¬ط§ ط±ظˆ ط¹ظˆط¶ ع©ظ†
 TREE_FIELDS = """
     tree_id,
     ST_X(ST_Transform(geom, {output_srid})) AS lon,
@@ -29,8 +29,8 @@ TREE_FIELDS = """
 
 def get_trees_query(bbox=None):
     """
-    کوئری لیست درخت‌ها
-    - bbox: اگه داده بشه، فقط درخت‌های تو محدوده
+    ع©ظˆط¦ط±غŒ ظ„غŒط³طھ ط¯ط±ط®طھâ€Œظ‡ط§
+    - bbox: ط§ع¯ظ‡ ط¯ط§ط¯ظ‡ ط¨ط´ظ‡طŒ ظپظ‚ط· ط¯ط±ط®طھâ€Œظ‡ط§غŒ طھظˆ ظ…ط­ط¯ظˆط¯ظ‡
     """
     where_clauses = ["deleted_at IS NULL"]
     params = []
@@ -63,7 +63,7 @@ def get_trees_query(bbox=None):
 
 
 def get_tree_by_id_query():
-    """کوئری یه درخت خاص"""
+    """ع©ظˆط¦ط±غŒ غŒظ‡ ط¯ط±ط®طھ ط®ط§طµ"""
     return f"""
         SELECT {TREE_FIELDS}
         FROM trees_current
@@ -72,7 +72,7 @@ def get_tree_by_id_query():
 
 
 def get_sync_status_query():
-    """کوئری آخرین sync"""
+    """ع©ظˆط¦ط±غŒ ط¢ط®ط±غŒظ† sync"""
     return """
         SELECT sync_batch_id, started_at, finished_at,
                records_read, records_inserted, records_updated,
@@ -84,5 +84,5 @@ def get_sync_status_query():
 
 
 def get_trees_count_query():
-    """کوئری تعداد درخت‌ها"""
+    """ع©ظˆط¦ط±غŒ طھط¹ط¯ط§ط¯ ط¯ط±ط®طھâ€Œظ‡ط§"""
     return "SELECT COUNT(*) FROM trees_current WHERE deleted_at IS NULL;"

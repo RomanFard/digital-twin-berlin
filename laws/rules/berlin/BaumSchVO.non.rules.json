@@ -1,0 +1,463 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "document": "BaumSchVO",
+    "title": "Verordnung zum Schutze des Baumbestandes in Berlin",
+    "jurisdiction": "Berlin",
+    "version_date": "2024-12-11",
+    "version_note": "Gesamtausgabe on gesetze.berlin.de; checked 2026-12-06; a draft amendment is pending",
+    "file": "berlin/data/raw/pilot_b/BaumSchVO_Gesamtausgabe.pdf"
+  },
+  "rules": [
+    {
+      "id": "BaumSchVO.R-B06",
+      "register_id": "R-B06",
+      "clause": "§ 2 Abs. 3 Nr. 3",
+      "text_de": "Bäume in Baumschulen und Gärtnereien, wenn sie gewerblichen Zwecken dienen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "gewerblichen Zwecken dienen has no operational test; consistent with R22 in plan 9-3; lead-in Nicht geschützt sind from § 2 Abs. 3 applies; item 3 in the source",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B10",
+      "register_id": "R-B10",
+      "clause": "§ 3 Abs. 1 S. 1",
+      "text_de": "Jeder Eigentümer oder jeder sonstige Nutzungsberechtigte von Grundflächen ist verpflichtet, die auf dem Grundstück befindlichen geschützten Bäume zu erhalten und zu pflegen; hierzu gehören insbesondere die Beseitigung von Schäden und Schutzmaßnahmen gegen Schadeinwirkungen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Open list (insbesondere); no threshold for erhalten und pflegen",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B12",
+      "register_id": "R-B12",
+      "clause": "§ 3 Abs. 3 S. 1",
+      "text_de": "Bei der Planung und Durchführung von Vorhaben und Maßnahmen ist vom Vorhabenträger sicherzustellen, dass vermeidbare Beeinträchtigungen der nach § 2 geschützten Bäume unterbleiben.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "vermeidbar has no operational threshold",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B16",
+      "register_id": "R-B16",
+      "clause": "§ 4 Abs. 4 Nr. 2",
+      "text_de": "das fachgerechte Entfernen von Zweigen und Ästen bis zu einem Umfang von maximal 15 cm, soweit dies insbesondere im Rahmen von Dach- und Fassadenfreischnitten, zur Herstellung des Lichtraumprofils von Gehwegen, Zufahrten, Müllplätzen, Kinderspielplätzen und von Flächen, die dem Befahren und Aufstellen von Feuerwehrfahrzeugen dienen, sowie zur Verhinderung einer Verschattung von Wohn- oder Arbeitsräumen erforderlich ist",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Exception to R-B14; numeric cap 15 cm but qualitative conditions decide; open list of purposes",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B19",
+      "register_id": "R-B19",
+      "clause": "§ 4 Abs. 4 Nr. 3",
+      "text_de": "das fachgerechte Entfernen von überragenden Ästen an Nachbar- und straßenseitigen Grundstücksgrenzen bis zu einem Umfang von maximal 15 cm.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Exception to R-B14; numeric cap 15 cm but qualitative condition decides; parallel to R-B16",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B20",
+      "register_id": "R-B20",
+      "clause": "§ 4 Abs. 2 S. 4",
+      "text_de": "Satz 3 Nr. 1 gilt nicht für Bäume auf öffentlichen Straßen, wenn auf andere Weise Vorsorge gegen eine Beschädigung der Bäume getroffen wird.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Exception to R-B18 item 1 only; qualitative precaution test",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B22",
+      "register_id": "R-B22",
+      "clause": "§ 4 Abs. 4 Nr. 1",
+      "text_de": "ordnungsgemäße und fachgerechte Pflege- und Erhaltungsmaßnahmen sowie die Entfernung von Totholz und beschädigten Ästen",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Exception to R-B14; qualitative conditions decide",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B24a",
+      "register_id": "R-B24a",
+      "clause": "§ 4 Abs. 6 Nr. 1",
+      "text_de": "die ordnungsgemäße Gestaltung und Unterhaltung des Botanischen Gartens",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Institutional exception; ordnungsgemäß is qualitative; applies to clause 4 Abs. 1 to 3 and 5",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B25",
+      "register_id": "R-B25",
+      "clause": "§ 5 Abs. 1 S. 1",
+      "text_de": "Von den Verboten des § 4 Abs. 1 sind auf schriftlichen oder elektronischen Antrag eines Grundstückseigentümers oder sonstigen Nutzungsberechtigten unter Beachtung des Schutzzwecks gemäß § 1 Ausnahmen zu genehmigen, wenn",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Obligation to grant not discretion; unter Beachtung des Schutzzwecks is a qualitative test; conditions in R-B26 and following rows",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B26",
+      "register_id": "R-B26",
+      "clause": "§ 5 Abs. 1 S. 1 Nr. 1",
+      "text_de": "a) der Baum krank ist oder b) der Baum seine ökologischen Funktionen weitgehend verloren hat oder c) von dem Baum Gefahren für Personen oder Sachen ausgehen oder eine solche Gefahr konkret zu besorgen ist und seine Erhaltung oder die Abwendung der Gefahren dem Eigentümer mit zumutbarem Aufwand nicht möglich ist",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Three alternatives a to c plus cumulative qualitative test; all qualitative",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B27",
+      "register_id": "R-B27",
+      "clause": "§ 5 Abs. 1 S. 1 Nr. 2",
+      "text_de": "eine sonst zulässige Nutzung des Grundstücks nicht oder nur unter wesentlichen Beschränkungen verwirklicht werden kann oder eine solche Nutzung unzumutbar beeinträchtigt wird",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative; no numeric test",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B29",
+      "register_id": "R-B29",
+      "clause": "§ 5 Abs. 1 S. 1 Nr. 4",
+      "text_de": "die Beseitigung des Baumes der besseren Entwicklung des Gesamtbestandes dient oder der Baum sich auf Grund des Standortes nicht arttypisch entwickeln kann",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Two alternative qualitative conditions",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B30",
+      "register_id": "R-B30",
+      "clause": "§ 5 Abs. 1 S. 1 Nr. 5",
+      "text_de": "überwiegende öffentliche Belange dies erfordern, insbesondere die Versorgung breiter Schichten der Bevölkerung mit preiswertem Wohnraum, die energetische Sanierung, der Einsatz erneuerbarer Energien, die Barrierefreiheit sowie die soziale Infrastruktur",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Open list (insbesondere); balancing test",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B34",
+      "register_id": "R-B34",
+      "clause": "§ 6 Abs. 2 S. 1",
+      "text_de": "Die Verpflichtung nach Absatz 1 besteht nur, soweit diese zumutbar und angemessen ist.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative limit on R-B33",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B35",
+      "register_id": "R-B35",
+      "clause": "§ 6 Abs. 5 S. 1",
+      "text_de": "Bei der Auswahl der Ersatzpflanzungen sind standortgerechte, vorrangig gebietstypische Baumarten zu verwenden.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative species selection; no list in the ordinance",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B36",
+      "register_id": "R-B36",
+      "clause": "§ 6 Abs. 7 S. 1",
+      "text_de": "Die Ersatzpflanzungsverpflichtung ist erfüllt, wenn der Baum nach Ablauf von vier Jahren in der darauffolgenden Vegetationsperiode angewachsen ist.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Numeric period 4 years but qualitative success test angewachsen decides",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B39",
+      "register_id": "R-B39",
+      "clause": "§ 6 Abs. 6 S. 2",
+      "text_de": "Soweit dies standortbedingt nicht möglich ist, hat der Verpflichtete anteilig die Ausgleichsabgabe nach Absatz 8 zu zahlen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Condition standortbedingt nicht möglich is qualitative; anteilig undefined; amount computed in R-B37; borderline Non vs Context-Dependent; decided by method owner",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B40",
+      "register_id": "R-B40",
+      "clause": "§ 6 Abs. 7 S. 3",
+      "text_de": "Der Antragsteller ist zur nochmaligen Ersatzpflanzung verpflichtet, wenn er die Gründe zu vertreten hat, aus denen der Baum nicht angewachsen ist; diese Verpflichtung besteht auch dann, wenn der Antragsteller die unverzügliche Anzeige nach Satz 2 unterlässt und deshalb nicht aufzuklären ist, ob der Antragsteller die Gründe für das Ausbleiben des Anwuchserfolgs zu vertreten hat.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative attribution test; second clause makes failure to notify equal to fault",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B42",
+      "register_id": "R-B42",
+      "clause": "§ 6 Abs. 7 S. 2",
+      "text_de": "Bestehen Anhaltspunkte dafür, dass der Anwuchserfolg nicht eintreten wird, hat der Antragsteller dies der zuständigen Behörde unverzüglich anzuzeigen,",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Trigger Anhaltspunkte is qualitative; deadline unverzüglich has no numeric value; source has a comma after anzuzeigen",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B43",
+      "register_id": "R-B43",
+      "clause": "§ 6 Abs. 10",
+      "text_de": "Die Verpflichtung nach Absatz 1 besteht auch bei Umpflanzungen, sofern diese nach Ablauf von 3 Jahren nicht angewachsen sind und der Antragsteller dies zu vertreten hat.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Numeric period 3 years but qualitative tests decide; parallel to R-B40",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B46",
+      "register_id": "R-B46",
+      "clause": "§ 6 Abs. 4 S. 3",
+      "text_de": "Unter Berücksichtigung der Standorteignung und der Wünsche des Verpflichteten können abweichend von Satz 1 auch Bäume in geringerer Anzahl in einer höheren Gehölzsortierung gepflanzt werden.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Exception to R-B44; the text names no decider (passive koennen ... gepflanzt werden) and Standorteignung and Wuensche have no test; changed from Partially after second-rater review",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B49",
+      "register_id": "R-B49",
+      "clause": "§ 6 Abs. 2 S. 2",
+      "text_de": "Unzumutbarkeit liegt insbesondere dann vor, wenn die in § 5 Abs. 1 Nr. 1 genannten Umstände auf natürliche, nicht vom Antragsteller zu vertretende Ursachen zurückzuführen sind.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative attribution test (zu vertreten) as in R-B40 and R-B43; open list (insbesondere); borderline Fully vs Non; decided by method owner",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B51",
+      "register_id": "R-B51",
+      "clause": "§ 6 Abs. 3 S. 2",
+      "text_de": "Dabei sind die Wünsche des Verpflichteten zu berücksichtigen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "zu berücksichtigen has no weight or threshold",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B62",
+      "register_id": "R-B62",
+      "clause": "§ 5 Abs. 1 S. 2",
+      "text_de": "Eine Nutzungsbeeinträchtigung im Sinne des Satzes 1 Nr. 2 liegt auch vor, wenn Wohn- oder Arbeitsräume unzumutbar verschattet werden oder der Baum Schäden an baulichen Anlagen verursacht.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Extends R-B27; no threshold for shading or damage",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B63",
+      "register_id": "R-B63",
+      "clause": "§ 6 Abs. 4 S. 1 (Halbsatz nach dem Semikolon)",
+      "text_de": "Schäden oder Mängel sind dabei nur insoweit zu berücksichtigen, als diese auf natürliche Ursachen zurückzuführen sind.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative cause test; no threshold; modifies R-B45",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B67",
+      "register_id": "R-B67",
+      "clause": "§ 8",
+      "text_de": "Wer zu vertreten hat, dass geschützte Bäume beseitigt, zerstört, beschädigt oder in anderer Weise so in ihrem Weiterbestand beeinträchtigt worden sind, dass sie beseitigt werden müssen, ist nach Maßgabe des § 6 zum ökologischen Ausgleich verpflichtet.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Qualitative attribution test (zu vertreten) as in R-B40",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B70",
+      "register_id": "R-B70",
+      "clause": "§ 3 Abs. 1 S. 2",
+      "text_de": "Schutzmaßnahmen sind insbesondere 1. Einzäunungen und Bohlenummantelungen als Schutz des Stamms gegen mechanische Schäden bei der Durchführung von Bauarbeiten, 2. Abdeckung des zu schützenden Wurzelbereichs mit wasserdurchlässigem Material als Schutz gegen Verfestigungen durch Befahren oder durch Materiallagerungen, 3. Bewässerung von Bäumen im unmittelbaren Bereich von Grund- und Schichtwasserabsenkungen soweit erforderlich, 4. Verwendung geeigneter Böden bei nicht zu vermeidenden Bodenüberdeckungen im zu schützenden Wurzelbereich von Bäumen zur Sicherung des Luftaustauschs und des Wasserhaushalts, 5. Verwendung von geeignetem Oberboden mit Beimischungen aus organischen Substanzen bei der Verfüllung von Aufgrabungen im zu schützenden Wurzelbereich von Bäumen zur Sicherung des Nährstoffhaushalts.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Open list (insbesondere); five items are qualitative (geeignet; soweit erforderlich); concretizes R-B10",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B71",
+      "register_id": "R-B71",
+      "clause": "§ 3 Abs. 4 S. 1",
+      "text_de": "Unterhaltung und Pflege der geschützten Bäume auf öffentlichen Straßen obliegen den für die Straßenbepflanzung zuständigen Stellen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Duty without threshold; competent bodies not named; parallel to R-B10",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B72",
+      "register_id": "R-B72",
+      "clause": "§ 3 Abs. 4 S. 2",
+      "text_de": "Der Schutz der Bäume vor Beschädigungen ist durch geeignete Maßnahmen sicherzustellen.",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "geeignete Maßnahmen has no operational test",
+        "generated_from_register": true
+      }
+    },
+    {
+      "id": "BaumSchVO.R-B73",
+      "register_id": "R-B73",
+      "clause": "Anlage 2",
+      "text_de": "Schadstufe 0 gesund bis leicht geschädigt 0-10 %; Schadstufe 1 geschädigt > 10-25 %; Schadstufe 2 stark geschädigt > 25-60 %; Schadstufe 3 sehr stark geschädigt > 60-90 %; Schadstufe 4 absterbend bis tot > 90-100 % (Schädigungsgrad in %)",
+      "class": "Non",
+      "status": "draft",
+      "logic": null,
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {
+        "register_note": "Transcribed and condensed from screenshot; text layer status of this page not verified; Kronenbereich column text could be copied; percent of what is not defined; four descriptor columns are qualitative; no rule for combining columns; crown column bands do not match the overall percent column",
+        "generated_from_register": true
+      }
+    }
+  ]
+}
