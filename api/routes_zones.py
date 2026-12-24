@@ -1,7 +1,7 @@
-from fastapi import APIRouter, HTTPException
+﻿from fastapi import APIRouter, HTTPException
 from typing import List
 import json
-from database import get_connection, return_connection
+from core.database import get_connection, return_connection
 from schemas_zones import Zone, ZoneCreate, ZoneUpdate
 import queries_zones
 
@@ -9,11 +9,11 @@ router = APIRouter(prefix="/api/zones", tags=["zones"])
 @router.get("/active/scene")
 def get_active_zone_scene():
     """
-    برای Unreal: Zone فعال + درختانش رو برمی‌گردونه
+    ط¨ط±ط§غŒ Unreal: Zone ظپط¹ط§ظ„ + ط¯ط±ط®طھط§ظ†ط´ ط±ظˆ ط¨ط±ظ…غŒâ€Œع¯ط±ط¯ظˆظ†ظ‡
     """
     conn = get_connection()
     try:
-        # ۱. Zone فعال رو بگیر
+        # غ±. Zone ظپط¹ط§ظ„ ط±ظˆ ط¨ع¯غŒط±
         cur = conn.cursor()
         cur.execute(queries_zones.get_active_zone_query())
         zone_row = cur.fetchone()
@@ -36,7 +36,7 @@ def get_active_zone_scene():
             "rules": zone_row[5]
         }
         
-        # ۲. درختان داخل Zone رو بگیر
+        # غ². ط¯ط±ط®طھط§ظ† ط¯ط§ط®ظ„ Zone ط±ظˆ ط¨ع¯غŒط±
         cur.execute(queries_zones.get_features_in_zone_query(zone_id), (zone_id,))
         rows = cur.fetchall()
         cur.close()
@@ -65,7 +65,7 @@ def get_active_zone_scene():
 
 @router.get("", response_model=List[Zone])
 def list_zones():
-    """لیست همه Zoneها"""
+    """ظ„غŒط³طھ ظ‡ظ…ظ‡ Zoneظ‡ط§"""
     conn = get_connection()
     try:
         cur = conn.cursor()
@@ -92,7 +92,7 @@ def list_zones():
 
 @router.get("/{zone_id}", response_model=Zone)
 def get_zone(zone_id: str):
-    """جزئیات یه Zone"""
+    """ط¬ط²ط¦غŒط§طھ غŒظ‡ Zone"""
     conn = get_connection()
     try:
         cur = conn.cursor()
@@ -118,12 +118,12 @@ def get_zone(zone_id: str):
 
 @router.post("", response_model=Zone)
 def create_zone(zone: ZoneCreate):
-    """ساخت Zone جدید"""
+    """ط³ط§ط®طھ Zone ط¬ط¯غŒط¯"""
     conn = get_connection()
     try:
         cur = conn.cursor()
 
-        # تبدیل GeoJSON به string
+        # طھط¨ط¯غŒظ„ GeoJSON ط¨ظ‡ string
         polygon_geojson = json.dumps(zone.polygon)
         filters_json = json.dumps(zone.filters) if zone.filters else None
         rules_json = json.dumps(zone.rules) if zone.rules else None
@@ -136,7 +136,7 @@ def create_zone(zone: ZoneCreate):
         conn.commit()
         cur.close()
 
-        # برگردون Zone جدید
+        # ط¨ط±ع¯ط±ط¯ظˆظ† Zone ط¬ط¯غŒط¯
         cur = conn.cursor()
         cur.execute(queries_zones.get_zone_by_id_query(), (new_zone_id,))
         r = cur.fetchone()
@@ -156,7 +156,7 @@ def create_zone(zone: ZoneCreate):
 
 @router.put("/{zone_id}", response_model=Zone)
 def update_zone(zone_id: str, zone: ZoneUpdate):
-    """آپدیت Zone"""
+    """ط¢ظ¾ط¯غŒطھ Zone"""
     conn = get_connection()
     try:
         cur = conn.cursor()
@@ -180,7 +180,7 @@ def update_zone(zone_id: str, zone: ZoneUpdate):
         if not result:
             raise HTTPException(status_code=404, detail="Zone not found")
 
-        # برگردون Zone آپدیت‌شده
+        # ط¨ط±ع¯ط±ط¯ظˆظ† Zone ط¢ظ¾ط¯غŒطھâ€Œط´ط¯ظ‡
         cur = conn.cursor()
         cur.execute(queries_zones.get_zone_by_id_query(), (zone_id,))
         r = cur.fetchone()
@@ -202,7 +202,7 @@ def update_zone(zone_id: str, zone: ZoneUpdate):
 
 @router.delete("/{zone_id}")
 def delete_zone(zone_id: str):
-    """حذف Zone"""
+    """ط­ط°ظپ Zone"""
     conn = get_connection()
     try:
         cur = conn.cursor()
@@ -220,11 +220,11 @@ def delete_zone(zone_id: str):
 @router.get("/{zone_id}/scene")
 def get_zone_scene(zone_id: str):
     """
-    برای Unreal: داده‌های یه Zone رو برمی‌گردونه
+    ط¨ط±ط§غŒ Unreal: ط¯ط§ط¯ظ‡â€Œظ‡ط§غŒ غŒظ‡ Zone ط±ظˆ ط¨ط±ظ…غŒâ€Œع¯ط±ط¯ظˆظ†ظ‡
     """
     conn = get_connection()
     try:
-        # ۱. Zone رو بگیر
+        # غ±. Zone ط±ظˆ ط¨ع¯غŒط±
         cur = conn.cursor()
         cur.execute(queries_zones.get_zone_by_id_query(), (zone_id,))
         zone_row = cur.fetchone()
@@ -240,7 +240,7 @@ def get_zone_scene(zone_id: str):
             "rules": zone_row[5]
         }
 
-        # ۲. داده‌های داخل پلیگون رو بگیر
+        # غ². ط¯ط§ط¯ظ‡â€Œظ‡ط§غŒ ط¯ط§ط®ظ„ ظ¾ظ„غŒع¯ظˆظ† ط±ظˆ ط¨ع¯غŒط±
         cur.execute(queries_zones.get_features_in_zone_query(zone_id), (zone_id,))
         rows = cur.fetchall()
         cur.close()
@@ -268,15 +268,15 @@ def get_zone_scene(zone_id: str):
         return_connection(conn)
 @router.put("/{zone_id}/activate")
 def activate_zone(zone_id: str):
-    """فعال کردن یه Zone (بقیه غیرفعال می‌شن)"""
+    """ظپط¹ط§ظ„ ع©ط±ط¯ظ† غŒظ‡ Zone (ط¨ظ‚غŒظ‡ ط؛غŒط±ظپط¹ط§ظ„ ظ…غŒâ€Œط´ظ†)"""
     conn = get_connection()
     try:
         cur = conn.cursor()
         
-        # ۱. اول همه رو غیرفعال کن
+        # غ±. ط§ظˆظ„ ظ‡ظ…ظ‡ ط±ظˆ ط؛غŒط±ظپط¹ط§ظ„ ع©ظ†
         cur.execute(queries_zones.deactivate_all_zones_query())
         
-        # ۲. بعد این یکی رو فعال کن
+        # غ². ط¨ط¹ط¯ ط§غŒظ† غŒع©غŒ ط±ظˆ ظپط¹ط§ظ„ ع©ظ†
         cur.execute(queries_zones.activate_zone_query(), (zone_id,))
         result = cur.fetchone()
         
@@ -299,5 +299,6 @@ def activate_zone(zone_id: str):
         raise HTTPException(status_code=400, detail=str(e))
     finally:
         return_connection(conn)
+
 
 

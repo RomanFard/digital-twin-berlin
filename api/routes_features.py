@@ -1,6 +1,6 @@
-from fastapi import APIRouter, HTTPException, Query
+﻿from fastapi import APIRouter, HTTPException, Query
 from typing import List, Optional
-from database import get_connection, return_connection
+from core.database import get_connection, return_connection
 from schemas_features import Feature, FeatureType, SceneResponse, StatsResponse
 import queries_features
 from pydantic import BaseModel
@@ -174,7 +174,7 @@ def get_features_in_polygon(request: PolygonRequest):
     from shapely.geometry import shape
     from shapely import wkt as shapely_wkt
 
-    # تبدیل GeoJSON به WKT
+    # طھط¨ط¯غŒظ„ GeoJSON ط¨ظ‡ WKT
     try:
         geom = shape(request.polygon)
         polygon_wkt = geom.wkt
@@ -203,3 +203,4 @@ def get_features_in_polygon(request: PolygonRequest):
         ]
     finally:
         return_connection(conn)
+

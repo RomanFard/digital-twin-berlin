@@ -1,10 +1,11 @@
-import os
+﻿import os
 from groq import Groq
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from database import get_connection, return_connection
+from core.database import get_connection, return_connection
 from queries_rules import get_regulatory_chunks
-
+from analyses.encroachment.geometry import get_tree_metrics
+from analyses.encroachment.validate import validate_explanation
 router = APIRouter()
 client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
@@ -29,11 +30,11 @@ STRICT RULES:
 2. Do not add legal interpretations beyond the excerpts.
 3. Do not calculate, correct, or question the provided encroachment_m.
 4. If the excerpts do not support the explanation, reply:
-   "Die verfügbaren Regelwerksauszüge reichen für eine belastbare Erklärung nicht aus."
+   "Die verfأ¼gbaren Regelwerksauszأ¼ge reichen fأ¼r eine belastbare Erklأ¤rung nicht aus."
 5. You MUST explicitly mention "DIN 18920" and the section number (e.g., "DIN 18920 Abschnitt 4.10") in your answer.
 6. Answer in {language_name}.
 7. Maximum 60 words.
-8. Structure: violation → reason → practical mitigation.
+8. Structure: violation â†’ reason â†’ practical mitigation.
 
 INPUT:
 violation_type: {violation_type}
@@ -49,10 +50,10 @@ LANGUAGE_NAMES = {"de": "German", "en": "English", "fa": "Persian (Farsi)"}
 
 def get_tree_metrics(cur, feature_id: str, fallback_crown: float | None = None):
     """
-    محاسبه radius_m، distance_m و encroachment_m برای یک درخت.
-    اول در trees_current، اگر نبود در features.
+    ظ…ط­ط§ط³ط¨ظ‡ radius_mطŒ distance_m ظˆ encroachment_m ط¨ط±ط§غŒ غŒع© ط¯ط±ط®طھ.
+    ط§ظˆظ„ ط¯ط± trees_currentطŒ ط§ع¯ط± ظ†ط¨ظˆط¯ ط¯ط± features.
     """
-    # ۱. قطر تاج از trees_current
+    # غ±. ظ‚ط·ط± طھط§ط¬ ط§ط² trees_current
     cur.execute(
         "SELECT kronedurch FROM trees_current WHERE tree_id = %s AND deleted_at IS NULL",
         (feature_id,)
@@ -76,7 +77,7 @@ def get_tree_metrics(cur, feature_id: str, fallback_crown: float | None = None):
     crown_diameter = crown_val
     radius_m = (crown_diameter / 2.0) + 1.5
 
-    # ۲. هندسه درخت: اول trees_current، بعد features (با پیشوندهای tree:/street_tree:)
+    # غ². ظ‡ظ†ط¯ط³ظ‡ ط¯ط±ط®طھ: ط§ظˆظ„ trees_currentطŒ ط¨ط¹ط¯ features (ط¨ط§ ظ¾غŒط´ظˆظ†ط¯ظ‡ط§غŒ tree:/street_tree:)
     geom = None
     cur.execute(
         "SELECT geom FROM trees_current WHERE tree_id = %s AND deleted_at IS NULL",
@@ -99,14 +100,14 @@ def get_tree_metrics(cur, feature_id: str, fallback_crown: float | None = None):
 
     if geom is None:
         return {
-            "error": "Die Informationen sind unzureichend. Kein nahegelegenes Gebäude gefunden.",
+            "error": "Die Informationen sind unzureichend. Kein nahegelegenes Gebأ¤ude gefunden.",
             "radius_m": radius_m,
             "distance_m": None,
             "encroachment_m": None,
             "is_inside": False
         }
 
-    # ۳. فاصله تا نزدیک‌ترین ساختمان و بررسی داخل بودن
+    # غ³. ظپط§طµظ„ظ‡ طھط§ ظ†ط²ط¯غŒع©â€Œطھط±غŒظ† ط³ط§ط®طھظ…ط§ظ† ظˆ ط¨ط±ط±ط³غŒ ط¯ط§ط®ظ„ ط¨ظˆط¯ظ†
     cur.execute("""
         SELECT 
             ST_Distance(%s::geometry, b.geom) AS distance_m,
@@ -118,7 +119,7 @@ def get_tree_metrics(cur, feature_id: str, fallback_crown: float | None = None):
     row = cur.fetchone()
     if not row:
         return {
-            "error": "Die Informationen sind unzureichend. Kein nahegelegenes Gebäude gefunden.",
+            "error": "Die Informationen sind unzureichend. Kein nahegelegenes Gebأ¤ude gefunden.",
             "radius_m": radius_m,
             "distance_m": None,
             "encroachment_m": None,
@@ -140,10 +141,10 @@ def get_tree_metrics(cur, feature_id: str, fallback_crown: float | None = None):
 
 def validate_explanation(explanation: str, language: str) -> tuple[bool, str]:
     """
-    بررسی می‌کند که آیا پاسخ AI معیارهای لازم را دارد یا نه.
-    خروجی: (آیا معتبر است، پیام خطا)
+    ط¨ط±ط±ط³غŒ ظ…غŒâ€Œع©ظ†ط¯ ع©ظ‡ ط¢غŒط§ ظ¾ط§ط³ط® AI ظ…ط¹غŒط§ط±ظ‡ط§غŒ ظ„ط§ط²ظ… ط±ط§ ط¯ط§ط±ط¯ غŒط§ ظ†ظ‡.
+    ط®ط±ظˆط¬غŒ: (ط¢غŒط§ ظ…ط¹طھط¨ط± ط§ط³طھطŒ ظ¾غŒط§ظ… ط®ط·ط§)
     """
-    # ۱. بررسی طول
+    # غ±. ط¨ط±ط±ط³غŒ ط·ظˆظ„
     word_count = len(explanation.split())
     if word_count > 80:
         return False, f"Response too long ({word_count} words, max 80)."
@@ -151,7 +152,7 @@ def validate_explanation(explanation: str, language: str) -> tuple[bool, str]:
     if word_count < 10:
         return False, "Response too short (min 10 words)."
 
-    # ۲. بررسی ارجاع قانونی (منعطف‌تر: DIN یا Norm یا Vorschrift)
+    # غ². ط¨ط±ط±ط³غŒ ط§ط±ط¬ط§ط¹ ظ‚ط§ظ†ظˆظ†غŒ (ظ…ظ†ط¹ط·ظپâ€Œطھط±: DIN غŒط§ Norm غŒط§ Vorschrift)
     has_citation = any(
         phrase in explanation
         for phrase in ["DIN 18920", "DIN", "Norm", "Vorschrift", "Regelwerk"]
@@ -159,7 +160,7 @@ def validate_explanation(explanation: str, language: str) -> tuple[bool, str]:
     if not has_citation:
         return False, "Response does not cite a regulatory standard (DIN, Norm, etc.)."
 
-    # ۳. بررسی زبان (برای آلمانی)
+    # غ³. ط¨ط±ط±ط³غŒ ط²ط¨ط§ظ† (ط¨ط±ط§غŒ ط¢ظ„ظ…ط§ظ†غŒ)
     if language == "de":
         german_words = ["der", "die", "das", "und", "ist", "nicht", "sind"]
         if not any(word in explanation.lower() for word in german_words):
@@ -191,10 +192,10 @@ def explain_violation(req: ExplainRequest):
     try:
         cur = conn.cursor()
 
-        # ۱. محاسبه radius_m، distance_m، encroachment_m
+        # غ±. ظ…ط­ط§ط³ط¨ظ‡ radius_mطŒ distance_mطŒ encroachment_m
         metrics = get_tree_metrics(cur, req.feature_id, req.crown_diameter)
 
-        # ۲. اگر خطا (نبود قطر تاج یا ساختمان): پاسخ 200 با پیام آلمانی
+        # غ². ط§ع¯ط± ط®ط·ط§ (ظ†ط¨ظˆط¯ ظ‚ط·ط± طھط§ط¬ غŒط§ ط³ط§ط®طھظ…ط§ظ†): ظ¾ط§ط³ط® 200 ط¨ط§ ظ¾غŒط§ظ… ط¢ظ„ظ…ط§ظ†غŒ
         if metrics["error"]:
             refs = _refs_for(req.violation_type, f"{req.violation_type} bei {req.species}", req.standard_section)
             cur.close()
@@ -217,7 +218,7 @@ def explain_violation(req: ExplainRequest):
         encroachment_m = metrics["encroachment_m"]
         is_inside = metrics["is_inside"]
 
-        # ۳. بررسی کش (اگر skip_cache=False)
+        # غ³. ط¨ط±ط±ط³غŒ ع©ط´ (ط§ع¯ط± skip_cache=False)
         if not req.skip_cache:
             cur.execute(
                 "SELECT explanation FROM rule_explanations WHERE feature_id = %s AND violation_type = %s",
@@ -238,12 +239,12 @@ def explain_violation(req: ExplainRequest):
                     "references": refs,
                 }
 
-        # ۴. اگر فاصله >= radius و درخت بیرون ساختمان باشد: پاسخ قاعده‌محور (بدون LLM)
+        # غ´. ط§ع¯ط± ظپط§طµظ„ظ‡ >= radius ظˆ ط¯ط±ط®طھ ط¨غŒط±ظˆظ† ط³ط§ط®طھظ…ط§ظ† ط¨ط§ط´ط¯: ظ¾ط§ط³ط® ظ‚ط§ط¹ط¯ظ‡â€Œظ…ط­ظˆط± (ط¨ط¯ظˆظ† LLM)
         if distance_m >= radius_m and not is_inside:
             refs = _refs_for(req.violation_type, f"{req.violation_type} bei {req.species}", req.standard_section)
             cur.close()
             return {
-                "explanation": f"Kein Konflikt: Der Abstand zum nächsten Gebäude beträgt {distance_m:.2f} m. Daher ist keine DIN 18920 Erklärung erforderlich.",
+                "explanation": f"Kein Konflikt: Der Abstand zum nأ¤chsten Gebأ¤ude betrأ¤gt {distance_m:.2f} m. Daher ist keine DIN 18920 Erklأ¤rung erforderlich.",
                 "cached": False,
                 "overlap_amount": encroachment_m,
                 "radius_m": radius_m,
@@ -256,8 +257,8 @@ def explain_violation(req: ExplainRequest):
                 "references": refs,
             }
 
-        # --- دریافت chunkهای مرتبط از پایگاه دانش ---
-        query_text = f"{req.violation_type} bei {req.species} mit Überlappung von {encroachment_m} m"
+        # --- ط¯ط±غŒط§ظپطھ chunkظ‡ط§غŒ ظ…ط±طھط¨ط· ط§ط² ظ¾ط§غŒع¯ط§ظ‡ ط¯ط§ظ†ط´ ---
+        query_text = f"{req.violation_type} bei {req.species} mit أœberlappung von {encroachment_m} m"
         chunks = get_regulatory_chunks(req.violation_type, query_text=query_text, limit=3,
                                        standard_section=req.standard_section)
         if not chunks:
@@ -297,7 +298,7 @@ def explain_violation(req: ExplainRequest):
         )
         explanation = completion.choices[0].message.content.strip()
 
-        # --- اعتبارسنجی پاسخ ---
+        # --- ط§ط¹طھط¨ط§ط±ط³ظ†ط¬غŒ ظ¾ط§ط³ط® ---
         is_valid, error_msg = validate_explanation(explanation, req.language)
         if not is_valid:
             raise HTTPException(
@@ -305,7 +306,7 @@ def explain_violation(req: ExplainRequest):
                 detail=f"AI response failed validation: {error_msg}"
             )
 
-        # --- ذخیره در کش (فقط اگر معتبر باشد و skip_cache=False) ---
+        # --- ط°ط®غŒط±ظ‡ ط¯ط± ع©ط´ (ظپظ‚ط· ط§ع¯ط± ظ…ط¹طھط¨ط± ط¨ط§ط´ط¯ ظˆ skip_cache=False) ---
         if not req.skip_cache:
             cur.execute(
                 """

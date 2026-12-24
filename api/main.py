@@ -1,10 +1,10 @@
-from fastapi import FastAPI, HTTPException, Query
+﻿from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 
-from database import get_connection, return_connection
+from core.database import get_connection, return_connection
 from schemas import Tree, SyncStatus
-from config import DEFAULT_LIMIT, MAX_LIMIT
+from core.config import DEFAULT_LIMIT, MAX_LIMIT
 import queries
 import routes_features
 import dashboard
@@ -21,7 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# اضافه کردن router جدید
+# ط§ط¶ط§ظپظ‡ ع©ط±ط¯ظ† router ط¬ط¯غŒط¯
 app.include_router(routes_features.router)
 app.include_router(dashboard.router)
 app.include_router(routes_zones.router)

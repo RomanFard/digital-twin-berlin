@@ -1,0 +1,982 @@
+{
+  "schema_version": "0.1.0",
+  "source": {
+    "document": "BaumSchVO",
+    "title": "Verordnung zum Schutze des Baumbestandes in Berlin",
+    "jurisdiction": "Berlin",
+    "version_date": "2024-12-11",
+    "version_note": "Gesamtausgabe on gesetze.berlin.de; checked 2026-12-06; a draft amendment is pending",
+    "file": "berlin/data/raw/pilot_b/BaumSchVO_Gesamtausgabe.pdf"
+  },
+  "rules": [
+    {
+      "id": "BaumSchVO.R-B01",
+      "register_id": "R-B01",
+      "clause": "§ 2 Abs. 1 S. 1",
+      "text_de": "Geschützt sind 1. alle Laubbäume, 2. die Nadelgehölzart Waldkiefer sowie 3. die Obstbaumarten Walnuss und Türkischer Baumhasel, jeweils mit einem Stammumfang ab 80 cm, gemessen in einer Höhe von 1,30 m über dem Erdboden.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "protected_status",
+        "if": {
+          "all": [
+            {
+              "any": [
+                {"attr": "tree.group", "op": "==", "value": "Laubbaum"},
+                {"attr": "tree.species", "op": "==", "value": "Waldkiefer"},
+                {"attr": "tree.species", "op": "in", "value": ["Walnuss", "Türkischer Baumhasel"]}
+              ]
+            },
+            {"attr": "tree.trunk_circumference_cm", "op": ">=", "value": 80, "measured_at_height_m": 1.3}
+          ]
+        },
+        "then": {"tree.protected": true}
+      },
+      "depends_on": [],
+      "open_issues": ["Laubbaum boundary is not defined in the text"],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B32",
+      "register_id": "R-B32",
+      "clause": "§ 5 Abs. 3",
+      "text_de": "Die Genehmigung verliert ihre Gültigkeit, wenn die darin gestatteten Maßnahmen nicht innerhalb eines Jahres, im Falle eines bauordnungsrechtlich genehmigungspflichtigen Vorhabens innerhalb von drei Jahren, durchgeführt worden sind.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "permit_expiry",
+        "period_start": null,
+        "default_years": 1,
+        "alternatives": [
+          {
+            "if": {"attr": "project.needs_building_permit", "op": "==", "value": true},
+            "years": 3
+          }
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "Start of the period is not stated in the text; the natural reading is the date of the permit, but this is not written in the clause",
+        "Whether a project needs a building-law permit is decided by another law (Bauordnung); the rule uses it as a case attribute, same boundary as R-B28"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B02",
+      "register_id": "R-B02",
+      "clause": "§ 2 Abs. 1 S. 2",
+      "text_de": "Liegt der Kronenansatz unter dieser Höhe, ist der Stammumfang unmittelbar unter dem Kronenansatz maßgebend.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "measurement",
+        "if": {
+          "attr": "tree.crown_base_height_m",
+          "op": "<",
+          "value": 1.3
+        },
+        "then": {
+          "tree.trunk_circumference_measurement_reference": "immediately_below_crown_base"
+        }
+      },
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B03",
+      "register_id": "R-B03",
+      "clause": "§ 2 Abs. 1 S. 3",
+      "text_de": "Mehrstämmige Bäume sind geschützt, wenn mindestens einer der Stämme einen Mindestumfang von 50 cm aufweist.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "protected_status",
+        "if": {
+          "all": [
+            {
+              "attr": "tree.stem_count",
+              "op": ">",
+              "value": 1
+            },
+            {
+              "attr": "tree.max_stem_trunk_circumference_cm",
+              "op": ">=",
+              "value": 50
+            }
+          ]
+        },
+        "then": {
+          "tree.protected": true
+        }
+      },
+      "depends_on": ["BaumSchVO.R-B01"],
+      "open_issues": [
+        "Requires stem-level data or a derived maximum stem circumference to test whether at least one stem reaches 50 cm",
+        "Satz 3 does not repeat the species list of Satz 1; read together with R-B01 it applies only to the listed species; logic is kept literal"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B05",
+      "register_id": "R-B05",
+      "clause": "§ 2 Abs. 3 Nr. 2",
+      "text_de": "Bäume auf Dachgärten oder in Pflanzencontainern,",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "exclusion",
+        "if": {
+          "any": [
+            {"attr": "tree.on_roof_garden", "op": "==", "value": true},
+            {"attr": "tree.in_plant_container", "op": "==", "value": true}
+          ]
+        },
+        "then": {"tree.protected": false}
+      },
+      "depends_on": ["BaumSchVO.R-B01"],
+      "open_issues": [
+        "Dachgarten and Pflanzencontainer are not defined in the text",
+        "Lead-in Nicht geschützt sind of Abs. 3 is not part of text_de; Abs. 2 Satz 1 (R-B61) protects some small trees and the text does not state precedence between Abs. 2 and Abs. 3"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B09",
+      "register_id": "R-B09",
+      "clause": "§ 4 Abs. 2 S. 2",
+      "text_de": "Als zu schützender Wurzelbereich gilt die Bodenfläche unter der Krone von Bäumen (Kronentraufe) zuzüglich 1,5 m, bei säulenförmigen Bäumen zuzüglich 5 m nach allen Seiten.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "definition",
+        "defined_term": "tree.protected_root_area",
+        "base_area": "tree.crown_projection_at_dripline",
+        "additional_buffer": {
+          "direction": "all_sides",
+          "default": {"distance_m": 1.5},
+          "alternatives": [
+            {
+              "if": {"attr": "tree.form", "op": "==", "value": "columnar"},
+              "distance_m": 5
+            }
+          ]
+        }
+      },
+      "depends_on": [],
+      "open_issues": [
+        "säulenförmig is not defined in the text; it decides between 1.5 m and 5 m",
+        "The crown projection at the dripline must be determined from field measurements or spatial data; the ordinance does not specify a measurement procedure"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B14",
+      "register_id": "R-B14",
+      "clause": "§ 4 Abs. 1",
+      "text_de": "Es ist verboten, geschützte Bäume oder Teile von ihnen ohne die nach § 5 erforderliche Genehmigung zu beseitigen, zu zerstören, zu beschädigen, abzuschneiden oder auf sonstige Weise in ihrem Weiterbestand zu beeinträchtigen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "if": {"attr": "tree.protected", "op": "==", "value": true},
+        "action": "tree.remove_destroy_damage_or_cut",
+        "permitted_only_if": {"attr": "permit.exists_under_clause", "op": "==", "value": "§ 5"}
+      },
+      "depends_on": [],
+      "open_issues": [
+        "Catch-all auf sonstige Weise in ihrem Weiterbestand zu beeinträchtigen is vague; the four explicit acts are checkable",
+        "depends_on to the § 5 permit rows is not set yet"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B15",
+      "register_id": "R-B15",
+      "clause": "§ 4 Abs. 3",
+      "text_de": "Umpflanzungen geschützter Bäume dürfen nur bei Vorliegen einer Genehmigung nach § 5 Abs. 2 erfolgen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "if": {"attr": "tree.protected", "op": "==", "value": true},
+        "action": "tree.transplant",
+        "permitted_only_if": {"attr": "permit.exists_under_clause", "op": "==", "value": "§ 5 Abs. 2"}
+      },
+      "depends_on": ["BaumSchVO.R-B31"],
+      "open_issues": [
+        "Umpflanzung is not defined in the text"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B33",
+      "register_id": "R-B33",
+      "clause": "§ 6 Abs. 1 S. 1",
+      "text_de": "Wird die Beseitigung eines geschützten Baumes genehmigt, so ist der Antragsteller zum ökologischen Ausgleich verpflichtet.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "if": {
+          "all": [
+            {"attr": "permit.subject", "op": "==", "value": "tree.removal"},
+            {"attr": "permit.granted", "op": "==", "value": true},
+            {"attr": "tree.protected", "op": "==", "value": true}
+          ]
+        },
+        "obligated_party": "permit.applicant",
+        "action": "ecological_compensation"
+      },
+      "depends_on": [],
+      "open_issues": [],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B38",
+      "register_id": "R-B38",
+      "clause": "§ 6 Abs. 6 S. 1",
+      "text_de": "Die Ersatzpflanzungen sind grundsätzlich auf dem Grundstück des Verpflichteten vorzunehmen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "strength": "default",
+        "obligated_party": "compensation.obligated_person",
+        "action": "replacement_planting",
+        "location": "obligated_person.property"
+      },
+      "depends_on": [],
+      "open_issues": [
+        "This is the general rule; the site-related exception is recorded separately in BaumSchVO.R-B39."
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B04",
+      "register_id": "R-B04",
+      "clause": "§ 2 Abs. 3 Nr. 1",
+      "text_de": "Obstbäume mit Ausnahme der in Absatz 1 Satz 1 Nr. 3 genannten Arten,",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "exclusion",
+        "if": {
+          "all": [
+            {"attr": "tree.group", "op": "==", "value": "Obstbaum"},
+            {"attr": "tree.species", "op": "not_in", "value": ["Walnuss", "Türkischer Baumhasel"]}
+          ]
+        },
+        "then": {"tree.protected": false}
+      },
+      "depends_on": ["BaumSchVO.R-B01"],
+      "open_issues": [
+        "Lead-in 'Nicht geschützt sind' from § 2 Abs. 3 is not part of text_de",
+        "Internal reference only names the two species of § 2 Abs. 1 S. 1 Nr. 3; no new value"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B17",
+      "register_id": "R-B17",
+      "clause": "§ 4 Abs. 2 S. 1",
+      "text_de": "Als Beschädigungen oder Beeinträchtigungen im Sinne des Absatzes 1 gelten auch Störungen des zu schützenden Wurzelbereichs.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "definition",
+        "defined_term": "damage_or_impairment",
+        "includes": "disturbance_of_protected_root_area",
+        "uses": "BaumSchVO.R-B09"
+      },
+      "depends_on": ["BaumSchVO.R-B09", "BaumSchVO.R-B14"],
+      "open_issues": [],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B18",
+      "register_id": "R-B18",
+      "clause": "§ 4 Abs. 2 S. 3",
+      "text_de": "Störungen sind insbesondere: 1. das Befestigen oder Versiegeln der Bodenoberfläche mit einer wasserundurchlässigen Decke (z. B. Asphalt, Beton), 2. Abgrabungen, Ausschachtungen oder Aufschüttungen, 3. die Verlegung von Leitungen oder Kabeln, 4. das Waschen von Kraftfahrzeugen oder Maschinen, 5. das Verdichten der Bodenoberfläche, z. B. durch das Befahren oder Abstellen von Kraftfahrzeugen oder anderen Maschinen, Baustelleneinrichtungen oder Lagerung von Baumaterial oder Bauschutt, 6. das Lagern oder Ausbringen von Salzen, Säuren, Ölen oder anderen chemischen Stoffen sowie Abwässern, 7. das Unterhalten von Feuer (z. B. Verbrennen von Abfällen).",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "definition",
+        "defined_term": "disturbance_of_root_area",
+        "open_list": true,
+        "items": [
+          {"nr": 1, "action": "sealing_surface_with_impermeable_cover", "examples": ["Asphalt", "Beton"]},
+          {"nr": 2, "action": "any_of", "values": ["excavation", "trenching", "filling"]},
+          {"nr": 3, "action": "laying_pipes_or_cables"},
+          {"nr": 4, "action": "washing_vehicles_or_machines"},
+          {"nr": 5, "action": "compacting_surface", "examples": ["driving", "parking_vehicles", "construction_site_facilities", "storing_materials_or_rubble"]},
+          {"nr": 6, "action": "storing_or_applying", "substances": ["salts", "acids", "oils", "other_chemical_substances", "wastewater"]},
+          {"nr": 7, "action": "maintaining_fire", "examples": ["burning_waste"]}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B17"],
+      "open_issues": [
+        "Open list ('insbesondere') — the seven items are not exhaustive",
+        "'andere chemische Stoffe' and 'Abwässer' are vague"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B23",
+      "register_id": "R-B23",
+      "clause": "§ 4 Abs. 2 S. 6",
+      "text_de": "Satz 3 Nr. 4 und 5 gilt für Bäume auf befestigten Flächen öffentlicher Straßen nur für den Bereich der Baumscheiben.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "scope_restriction",
+        "restricts": {"attr": "disturbance_items", "op": "in", "value": [4, 5]},
+        "applies_to": {
+          "all": [
+            {"attr": "tree.location", "op": "==", "value": "public_road_paved_surface"}
+          ]
+        },
+        "only_within": "tree.tree_disc_area"
+      },
+      "depends_on": ["BaumSchVO.R-B18"],
+      "open_issues": [
+        "'Baumscheibe' is not defined in the text; boundary is physical"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B24b",
+      "register_id": "R-B24b",
+      "clause": "§ 4 Abs. 6 Nr. 2",
+      "text_de": "Maßnahmen der zuständigen Dienststellen der Bezirksämter auf öffentlichen Straßen und sonstigen öffentlichen Flächen",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "measure.actor", "op": "==", "value": "zuständige Dienststellen der Bezirksämter"},
+            {"attr": "measure.location", "op": "in", "value": ["öffentliche Straßen", "sonstige öffentliche Flächen"]}
+          ]
+        },
+        "then": {"prohibition_applies": false},
+        "exempts": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"]
+      },
+      "depends_on": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+      "open_issues": [
+        "Lead-in 'Von den Ge- und Verboten der Absätze 1 bis 3 und 5 bleiben unberührt' of § 4 Abs. 6 is not part of text_de",
+        "The lead-in covers Absätze 1 bis 3 and 5 as a range; exempts lists only the rules written so far (R-B14 and R-B15)",
+        "'zuständige Dienststellen der Bezirksämter' is not further specified in the text"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B47",
+      "register_id": "R-B47",
+      "clause": "§ 6 Abs. 1 S. 2",
+      "text_de": "Hierbei kann der Antragsteller zwischen Ersatzpflanzungen nach Maßgabe der Absätze 4 bis 7 oder der Entrichtung einer Ausgleichsabgabe nach Maßgabe des Absatzes 8 wählen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "choice",
+        "chooser": "permit.applicant",
+        "options": [
+          {"action": "replacement_planting", "governed_by": "§ 6 Abs. 4 bis 7"},
+          {"action": "payment_of_compensation_levy", "governed_by": "§ 6 Abs. 8"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B33", "BaumSchVO.R-B37"],
+      "open_issues": [
+        "'Hierbei' refers back to § 6 Abs. 1 S. 1 (R-B33)",
+        "Range reference 'Absätze 4 bis 7' is not resolved into individual rules in depends_on; it is a range, not a single clause; Abs. 8 is a single clause and is listed as R-B37"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B48",
+      "register_id": "R-B48",
+      "clause": "§ 6 Abs. 1 S. 3",
+      "text_de": "Bei Vorhaben des Landes Berlin ist der ökologische Ausgleich ausschließlich durch Ersatzpflanzungen herbeizuführen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "if": {"attr": "project.actor", "op": "==", "value": "Land Berlin"},
+        "obligated_party": "permit.applicant",
+        "action": "ecological_compensation",
+        "exclusive_method": "replacement_planting"
+      },
+      "depends_on": ["BaumSchVO.R-B47"],
+      "open_issues": [
+        "Which projects count as 'Vorhaben des Landes Berlin' is not defined in the text",
+        "Restricts the choice rule of R-B47 for Land Berlin projects"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B65",
+      "register_id": "R-B65",
+      "clause": "Anlage 1 Fußnote *) zu Nr. 1 und 2",
+      "text_de": "Bei mehrstämmigen Bäumen ist die Summe aller Stämmlinge maßgeblich, die einen Mindestumfang von 50 cm aufweisen.",
+      "class": "Fully",
+      "status": "draft",
+      "logic": {
+        "type": "measurement",
+        "applies_to": {"attr": "tree.stem_count", "op": ">", "value": 1},
+        "measure": "sum_of_stem_circumferences_cm",
+        "filter": {"attr": "stem.trunk_circumference_cm", "op": ">=", "value": 50},
+        "used_by": ["BaumSchVO.R-B01", "BaumSchVO.R-B03"]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "The text does not explicitly say that the circumferences are summed ('Summe aller Stämmlinge'); register note confirms this reading is inferred",
+        "Relationship to the 50 cm threshold in R-B03 (single stem) vs. summed stems here is not reconciled in the text"
+      ],
+      "extensions": {}
+    },
+     {
+      "id": "BaumSchVO.R-B11",
+      "register_id": "R-B11",
+      "clause": "§ 3 Abs. 2",
+      "text_de": "Die zuständige Behörde kann gegenüber dem Eigentümer oder sonstigen Nutzungsberechtigten bestimmte, zur Erhaltung von Bäumen erforderliche Pflege- oder Schutzmaßnahmen auf dessen Kosten anordnen.",
+      "class": "Partially",
+      "status": "draft",
+      "logic": {
+        "type": "authority_discretion",
+        "discretion": {
+          "actor": "zuständige Behörde",
+          "action": "order care or protection measures required for the preservation of trees"
+        },
+        "addressee": "Eigentümer oder sonstiger Nutzungsberechtigter",
+        "cost_bearer": "addressee"
+      },
+      "depends_on": [],
+      "open_issues": [
+        "No standard in the text: 'bestimmte, zur Erhaltung von Bäumen erforderliche' is undefined; no threshold and no procedure are given"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B13",
+      "register_id": "R-B13",
+      "clause": "§ 3 Abs. 3 S. 2",
+      "text_de": "Die zuständige Behörde kann die zur Vermeidung von Beeinträchtigungen erforderlichen Schutzmaßnahmen anordnen.",
+      "class": "Partially",
+      "status": "draft",
+      "logic": {
+        "type": "authority_discretion",
+        "discretion": {
+          "actor": "zuständige Behörde",
+          "action": "order the protection measures required to avoid impairments"
+        }
+      },
+      "depends_on": ["BaumSchVO.R-B12"],
+      "open_issues": [
+        "No standard in the text: 'erforderlichen' is undefined; the authority decides without further criteria",
+        "The addressee is not named in the text; read together with Satz 1 (R-B12) it is the project developer (Vorhabenträger)"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B31",
+      "register_id": "R-B31",
+      "clause": "§ 5 Abs. 2",
+      "text_de": "Umpflanzungen können unter den Voraussetzungen nach Absatz 1 Nr. 2 bis 4 auf schriftlichen oder elektronischen Antrag des Grundstückseigentümers oder sonstigen Nutzungsberechtigten genehmigt werden, sofern die Umpflanzungsfähigkeit des Baumes gegeben ist.",
+      "class": "Partially",
+      "status": "draft",
+      "logic": {
+        "type": "authority_discretion",
+        "discretion": {"actor": "not_stated", "action": "permit transplanting of trees"},
+        "application": {"form": "schriftlich oder elektronisch", "applicant": "Grundstückseigentümer oder sonstiger Nutzungsberechtigter"},
+        "if": {
+          "all": [
+            {"attr": "tree.transplantability", "op": "==", "value": true},
+            {"attr": "permit.requirements_of_par5_abs1_nr2_to_4_met", "op": "==", "value": true}
+          ]
+        }
+      },
+      "depends_on": ["BaumSchVO.R-B27", "BaumSchVO.R-B28", "BaumSchVO.R-B29"],
+      "open_issues": [
+        "No standard in the text: 'Umpflanzungsfähigkeit' is not defined and not operationalised",
+        "The conditions referred to (Abs. 1 Nr. 2 bis 4) are rows R-B27, R-B28 and R-B29; the discretion ('können') applies on top of them",
+        "The actor is not named in the text ('genehmigt werden'); the competent authority is inferred"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B41",
+      "register_id": "R-B41",
+      "clause": "§ 6 Abs. 6 S. 3",
+      "text_de": "Bei Vorliegen der in Satz 2 genannten Voraussetzungen können im Einvernehmen mit der zuständigen Behörde die Ersatzpflanzungen auf Kosten des Verpflichteten auch auf öffentlichen Flächen vorgenommen werden; ein Rechtsanspruch hierauf besteht jedoch nicht.",
+      "class": "Partially",
+      "status": "draft",
+      "logic": {
+        "type": "authority_discretion",
+        "discretion": {"actor": "zuständige Behörde", "action": "consent to replacement planting on public land at the cost of the obligated person"},
+        "if": {"attr": "measure.requirements_of_satz2_met", "op": "==", "value": true},
+        "cost_bearer": "Verpflichteter",
+        "legal_claim": false
+      },
+      "depends_on": ["BaumSchVO.R-B39"],
+      "open_issues": [
+        "No standard in the text: the authority's consent ('Einvernehmen') is not bound to criteria"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B50",
+      "register_id": "R-B50",
+      "clause": "§ 6 Abs. 3 S. 1",
+      "text_de": "Die Verpflichtung zum ökologischen Ausgleich wird von der zuständigen Behörde festgelegt.",
+      "class": "Partially",
+      "status": "draft",
+      "logic": {
+        "type": "authority_discretion",
+        "discretion": {
+          "actor": "zuständige Behörde",
+          "action": "determine the obligation to ecological compensation"
+        }
+      },
+      "depends_on": [],
+      "open_issues": [
+        "No standard in the text: 'festlegen' is not bound to a formula",
+        "The text does not refer to § 6 Abs. 4; the register note links the amount to R-B44 to R-B46"
+      ],
+      "extensions": {}
+   },
+     {
+      "id": "BaumSchVO.R-B07",
+      "register_id": "R-B07",
+      "clause": "§ 2 Abs. 4 S. 1",
+      "text_de": "Diese Verordnung findet keine Anwendung auf solche Bäume, die als Naturdenkmal ausgewiesen oder Bestandteil eines solchen sind oder innerhalb von Flächen liegen, die als Naturschutzgebiet, Landschaftsschutzgebiet oder geschützter Landschaftsbestandteil ausgewiesen sind, oder deren Beseitigung auf Grund der Festsetzungen eines Landschaftsplanes untersagt ist.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exclusion",
+        "if": {
+          "any": [
+            {"attr": "tree.status", "op": "==", "value": "Naturdenkmal_or_part_thereof"},
+            {"attr": "tree.location_status", "op": "in", "value": ["Naturschutzgebiet", "Landschaftsschutzgebiet", "geschützter_Landschaftsbestandteil"]},
+            {"attr": "tree.removal_prohibited_by", "op": "==", "value": "Landschaftsplan"}
+          ]
+        },
+        "then": {"ordinance_applies": false},
+        "external": [
+          {"kind": "external_register", "ref": "designation as Naturdenkmal (source not named in the text)", "needed": "Whether the tree is designated as or part of a Naturdenkmal"},
+          {"kind": "external_register", "ref": "designation of protected areas (source not named in the text)", "needed": "Whether the tree lies within a Naturschutzgebiet, Landschaftsschutzgebiet or geschützter Landschaftsbestandteil"},
+          {"kind": "map_or_plan", "ref": "Landschaftsplan", "needed": "Whether the plan prohibits removal of the tree"}
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "The status designations live outside this ordinance; the text does not say which register or map controls"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B08",
+      "register_id": "R-B08",
+      "clause": "§ 2 Abs. 4 S. 2",
+      "text_de": "Vom Anwendungsbereich werden ferner solche Bäume nicht erfasst, die dem Landeswaldgesetz vom 30. Januar 1979 (GVBI. S. 177) in der jeweils geltenden Fassung oder dem Grünanlagengesetz vom 24. November 1997 (GVBI. S. 612) in der jeweils geltenden Fassung unterliegen oder zu einem Gartendenkmal im Sinne des § 2 Abs. 4 des Denkmalschutzgesetzes Berlin vom 24. April 1995 (GVBl. S. 274) in der jeweils geltenden Fassung gehören.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exclusion",
+        "if": {
+          "any": [
+            {"attr": "tree.legal_regime", "op": "==", "value": "Landeswaldgesetz"},
+            {"attr": "tree.legal_regime", "op": "==", "value": "Grünanlagengesetz"},
+            {"attr": "tree.status", "op": "==", "value": "Gartendenkmal"}
+          ]
+        },
+        "then": {"ordinance_applies": false},
+        "external": [
+          {"kind": "external_law", "ref": "Landeswaldgesetz vom 30.01.1979 (GVBI. S. 177), jeweils geltende Fassung", "needed": "Whether the tree is subject to this law"},
+          {"kind": "external_law", "ref": "Grünanlagengesetz vom 24.11.1997 (GVBI. S. 612), jeweils geltende Fassung", "needed": "Whether the tree is subject to this law"},
+          {"kind": "external_law", "ref": "Denkmalschutzgesetz Berlin vom 24.04.1995 (GVBl. S. 274), § 2 Abs. 4, jeweils geltende Fassung", "needed": "Whether the tree belongs to a Gartendenkmal under this provision"}
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "Three external laws govern the exclusion; the ordinance does not define when a tree is 'subject to' these laws",
+        "Gartendenkmal status depends on § 2 Abs. 4 Denkmalschutzgesetz Berlin, which is not reproduced in the ordinance"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B21",
+      "register_id": "R-B21",
+      "clause": "§ 4 Abs. 2 S. 5",
+      "text_de": "Satz 3 Nr. 2 und 3 gilt nicht für Bäume auf öffentlichen Straßen bei Vorliegen einer Sondernutzungserlaubnis gemäß § 12 Abs. 8 des Berliner Straßengesetzes vom 13. Juli 1999 (GVBl. S. 380) in der jeweils geltenden Fassung.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "tree.location", "op": "==", "value": "öffentliche_Straße"},
+            {"attr": "permit.type", "op": "==", "value": "Sondernutzungserlaubnis_nach_§12_Abs8_BerlStrG"}
+          ]
+        },
+        "then": {"items_2_and_3_of_Satz_3_apply": false},
+        "exempts": ["BaumSchVO.R-B18"],
+        "external": [
+          {"kind": "external_law", "ref": "Berliner Straßengesetz vom 13.07.1999 (GVBl. S. 380), § 12 Abs. 8", "needed": "Whether a Sondernutzungserlaubnis under this provision exists for the specific tree"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B18"],
+      "open_issues": [
+        "The permit status lives in external law; the ordinance does not state who verifies it"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B24c",
+      "register_id": "R-B24c",
+      "clause": "§ 4 Abs. 6 Nr. 3",
+      "text_de": "Maßnahmen der zuständigen Senatsverwaltung auf öffentlichen Straßen und sonstigen öffentlichen Flächen innerhalb des zentralen Bereichs im Sinne des § 24 Abs. 2 Nr. 1 des Berliner Straßengesetzes vom 13. Juli 1999 (GVBl. S. 380), sowie auf Straßen I. und II. Ordnung",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "measure.actor", "op": "==", "value": "zuständige_Senatsverwaltung"},
+            {"any": [
+              {"all": [
+                {"attr": "measure.location_type", "op": "in", "value": ["öffentliche_Straßen", "sonstige_öffentliche_Flächen"]},
+                {"attr": "measure.location", "op": "within", "value": "zentraler_Bereich_nach_§24_Abs2_Nr1_BerlStrG"}
+              ]},
+              {"attr": "measure.street_class", "op": "in", "value": ["Straße_I_Ordnung", "Straße_II_Ordnung"]}
+            ]}
+          ]
+        },
+        "then": {"prohibition_applies": false},
+        "exempts": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+        "external": [
+          {"kind": "external_law", "ref": "Berliner Straßengesetz vom 13.07.1999 (GVBl. S. 380), § 24 Abs. 2 Nr. 1", "needed": "Definition and spatial extent of the 'zentraler Bereich'"},
+          {"kind": "external_register", "ref": "classification of Straßen I. und II. Ordnung (source not named in the text)", "needed": "Classification of the specific street"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+      "open_issues": [
+        "Lead-in 'Von den Ge- und Verboten der Absätze 1 bis 3 und 5 bleiben unberührt' of § 4 Abs. 6 is not part of text_de",
+        "The lead-in covers Absätze 1 bis 3 and 5 as a range; exempts lists only the rules written so far (R-B14 and R-B15)",
+        "The central area and street classes are defined outside this ordinance"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B24d",
+      "register_id": "R-B24d",
+      "clause": "§ 4 Abs. 6 Nr. 4",
+      "text_de": "Maßnahmen der für die Unterhaltung von fließenden Gewässern erster und zweiter Ordnung zuständigen Dienststellen im Rahmen der Pflege, Verkehrssicherheit und Gewässerinstandhaltung",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "measure.actor", "op": "==", "value": "zuständige_Dienststelle_für_fließende_Gewässer"},
+            {"attr": "measure.purpose", "op": "in", "value": ["Pflege", "Verkehrssicherheit", "Gewässerinstandhaltung"]}
+          ]
+        },
+        "then": {"prohibition_applies": false},
+        "exempts": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+        "external": [
+          {"kind": "external_register", "ref": "classification of flowing waters of first and second order (source not named in the text)", "needed": "Classification of the specific water body"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+      "open_issues": [
+        "Lead-in 'Von den Ge- und Verboten der Absätze 1 bis 3 und 5 bleiben unberührt' of § 4 Abs. 6 is not part of text_de",
+        "The lead-in covers Absätze 1 bis 3 and 5 as a range; exempts lists only the rules written so far (R-B14 and R-B15)",
+        "The classification of waters lives outside this ordinance"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B24e",
+      "register_id": "R-B24e",
+      "clause": "§ 4 Abs. 6 Nr. 5",
+      "text_de": "Maßnahmen auf Grabfeldern gewidmeter Friedhofsflächen im Rahmen des Bestattungsbetriebes",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "measure.location", "op": "==", "value": "Grabfeld_gewidmete_Friedhofsfläche"},
+            {"attr": "measure.purpose", "op": "==", "value": "Bestattungsbetrieb"}
+          ]
+        },
+        "then": {"prohibition_applies": false},
+        "exempts": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+        "external": [
+          {"kind": "external_register", "ref": "dedication of cemetery areas (source not named in the text)", "needed": "Whether the specific area is a dedicated cemetery area (gewidmete Friedhofsfläche)"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B14", "BaumSchVO.R-B15"],
+      "open_issues": [
+        "Lead-in 'Von den Ge- und Verboten der Absätze 1 bis 3 und 5 bleiben unberührt' of § 4 Abs. 6 is not part of text_de",
+        "The lead-in covers Absätze 1 bis 3 and 5 as a range; exempts lists only the rules written so far (R-B14 and R-B15)",
+        "Dedication status lives outside this ordinance"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B28",
+      "register_id": "R-B28",
+      "clause": "§ 5 Abs. 1 S. 1 Nr. 3",
+      "text_de": "die Durchführung von Maßnahmen zur denkmalgerechten Erhaltung und Unterhaltung eines Baudenkmals, Denkmalbereichs oder Bodendenkmals die Veränderung oder Beseitigung eines Baumes erfordert",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "exemption",
+        "if": {
+          "all": [
+            {"attr": "measure.purpose", "op": "==", "value": "denkmalgerechte_Erhaltung_und_Unterhaltung"},
+            {"attr": "monument.type", "op": "in", "value": ["Baudenkmal", "Denkmalbereich", "Bodendenkmal"]},
+            {"attr": "measure.requires", "op": "==", "value": "Veränderung_oder_Beseitigung_des_Baumes"}
+          ]
+        },
+        "then": {"permit_must_be_granted": true},
+        "exempts": ["BaumSchVO.R-B14"],
+        "external": [
+          {"kind": "external_register", "ref": "monument status (source not named in the text)", "needed": "Status of the specific object as Baudenkmal, Denkmalbereich or Bodendenkmal"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B25"],
+      "open_issues": [
+        "Monument status lives outside this ordinance",
+        "Lead-in of § 5 Abs. 1 S. 1 ('Ausnahmen zu genehmigen, wenn') is in R-B25 and is not part of text_de"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B37",
+      "register_id": "R-B37",
+      "clause": "§ 6 Abs. 8",
+      "text_de": "Die angemessene Höhe der Ausgleichsabgabe bestimmt sich nach dem Wert der nach Absatz 4 rechnerisch ermittelten Ersatzpflanzungen handelsüblicher Baumschulware, jeweils nach Art des zu entfernenden Baumes, zuzüglich eines Zuschlags in gleicher Höhe.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "obligated_party": "permit.applicant",
+        "action": "pay_compensation_levy",
+        "amount_formula": {
+          "base": "value_of_replacement_plantings_calculated_under_Abs4",
+          "surcharge": "equal_to_base_amount",
+          "total_factor": 2
+        },
+        "external": [
+          {"kind": "annex", "ref": "Anlage 1 and Anlage 2 (through Absatz 4)", "needed": "The count and quality level of the replacement plantings"},
+          {"kind": "other_document", "ref": "prices of handelsübliche Baumschulware (source not named in the text)", "needed": "Prices for the relevant tree species and quality"}
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "The text refers to 'Absatz 4' as a whole; Absatz 4 is covered by the rows R-B44, R-B45, R-B63, R-B64 and R-B46",
+        "Nursery prices are external data, not fixed in the ordinance",
+        "The surcharge equals the base amount (factor 2), but the base value depends on external prices"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B44",
+      "register_id": "R-B44",
+      "clause": "§ 6 Abs. 4 S. 1 Nr. 1",
+      "text_de": "hinsichtlich der Anzahl nach der Wüchsigkeit, der erreichbaren Lebensdauer und der ökologischen Wertigkeit der zu entfernenden Baumart (Anlage 1)",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "measurement",
+        "measure": "number_of_replacement_trees",
+        "based_on": ["Wüchsigkeit", "erreichbare_Lebensdauer", "ökologische_Wertigkeit"],
+        "external": [
+          {"kind": "annex", "ref": "Anlage 1 Nr. 1 und 2", "needed": "The count of replacement trees for the species group and trunk circumference of the removed tree"}
+        ],
+        "lookup_table": {
+          "listed_species_nr_1": [
+            {"up_to_cm": 120, "trees": 1},
+            {"up_to_cm": 160, "trees": 2},
+            {"up_to_cm": 200, "trees": 3},
+            {"up_to_cm": 240, "trees": 4},
+            {"up_to_cm": 280, "trees": 5},
+            {"up_to_cm": 320, "trees": 6},
+            {"up_to_cm": 360, "trees": 7},
+            {"over_cm": 360, "trees": 8}
+          ],
+          "other_species_nr_2": [
+            {"up_to_cm": 120, "trees": 1},
+            {"up_to_cm": 180, "trees": 2},
+            {"up_to_cm": 240, "trees": 3},
+            {"up_to_cm": 300, "trees": 4},
+            {"up_to_cm": 360, "trees": 5},
+            {"over_cm": 360, "trees": 6}
+          ]
+        }
+      },
+      "depends_on": ["BaumSchVO.R-B65"],
+      "open_issues": [
+        "The closed species list of Anlage 1 (which decides between Nr. 1 and Nr. 2) is not yet encoded",
+       "Anlage 1 footnote on multi-stem trees is rule R-B65",
+"The numbers in lookup_table come from Anlage 1, which is not part of text_de; they were not checked against the official text of Anlage 1"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B45",
+      "register_id": "R-B45",
+      "clause": "§ 6 Abs. 4 S. 1 Nr. 2",
+      "text_de": "hinsichtlich der Gehölzsortierung nach dem Zustand des zu entfernenden Baumes (Anlage 1 Nr. 3 in Verbindung mit Anlage 2)",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "measurement",
+        "measure": "Gehölzsortierung_of_replacement_trees",
+        "based_on": "Zustand_des_zu_entfernenden_Baumes",
+        "external": [
+          {"kind": "annex", "ref": "Anlage 1 Nr. 3 in Verbindung mit Anlage 2", "needed": "The nursery specification of the replacement trees for the Schadstufe of the removed tree"}
+        ],
+        "lookup_table": [
+          {"schadstufe": 0, "quality": "optimale Qualität", "laubbaeume_hochstamm": "18-20 cm StU Sol. 5xv.mDb", "waldkiefer": "B 150-200 cm; H 200-225 cm"},
+          {"schadstufe": 1, "quality": "mittlere Qualität", "laubbaeume_hochstamm": "16-18 cm StU Sol. 4xv.mDb", "waldkiefer": "B 125-150 cm; H 200-225 cm"},
+          {"schadstufe": 2, "quality": "mindere Qualität", "laubbaeume_hochstamm": "14-16 cm StU Sol. 4xv.mDb", "waldkiefer": "B 125-150 cm; H 175-200 cm"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B73"],
+"open_issues": [
+  "Anlage 1 Nr. 3 gives specifications only for Schadstufe 0, 1 and 2; Anlage 2 defines Schadstufe 0 to 4",
+"The values in lookup_table come from Anlage 1 Nr. 3, which is not part of text_de; they were not checked against the official text of the annex"
+],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B52",
+      "register_id": "R-B52",
+      "clause": "§ 6 Abs. 5 S. 2",
+      "text_de": "In Bereichen, die im Landschaftsprogramm von Berlin als Obstbaumsiedlungsbereiche räumlich dargestellt sind, oder in Anlagen, die dem Bundeskleingartengesetz vom 28. Februar 1983 (BGBl. I S. 210) in der jeweils geltenden Fassung unterliegen, können auch hochstämmige Obstbäume alter Sorten gepflanzt werden.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "permission",
+        "if": {
+          "any": [
+            {"attr": "area.designation", "op": "==", "value": "Obstbaumsiedlungsbereich_im_Landschaftsprogramm"},
+            {"attr": "area.legal_regime", "op": "==", "value": "Bundeskleingartengesetz"}
+          ]
+        },
+        "then": {"permitted": "Pflanzung_hochstämmiger_Obstbäume_alter_Sorten"},
+        "external": [
+          {"kind": "map_or_plan", "ref": "Landschaftsprogramm von Berlin (räumliche Darstellung der Obstbaumsiedlungsbereiche)", "needed": "Whether the specific area is shown as Obstbaumsiedlungsbereich"},
+          {"kind": "external_law", "ref": "Bundeskleingartengesetz vom 28.02.1983 (BGBl. I S. 210), jeweils geltende Fassung", "needed": "Whether the specific Anlage is subject to this law"}
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "Obstbaumsiedlungsbereiche are shown in the external Landschaftsprogramm; Kleingarten status comes from external law"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B53",
+      "register_id": "R-B53",
+      "clause": "§ 6 Abs. 7 S. 4",
+      "text_de": "Die Verpflichtung zur nochmaligen Ersatzpflanzung gilt für Vorhaben des Bundes, des Landes Berlin sowie der sonstigen öffentlichen Planungsträger insoweit, als sonstige gesetzliche Vorschriften nicht entgegenstehen.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "obligated_party": "öffentliche_Planungsträger",
+        "action": "nochmalige_Ersatzpflanzung",
+        "if": {"attr": "other_law.precludes_obligation", "op": "==", "value": false},
+        "external": [
+          {"kind": "external_law", "ref": "sonstige gesetzliche Vorschriften (not named in the text)", "needed": "Whether any other legal provision precludes the obligation"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B40"],
+      "open_issues": [
+        "The 'sonstige gesetzliche Vorschriften' are not named in the text; which laws may preclude the obligation is left open"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B61",
+      "register_id": "R-B61",
+      "clause": "§ 2 Abs. 2 S. 1",
+      "text_de": "Geschützt sind auch Einzelbäume, die das Maß des Absatzes 1 noch nicht erreicht haben, wenn sie Ersatzpflanzungen im Sinne des § 6 sind oder auf Grund eines Bebauungsplanes oder der Darstellungen eines Landschaftsplanes zu erhalten sind.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "protected_status",
+        "if": {
+          "all": [
+            {"attr": "tree.individual", "op": "==", "value": true},
+            {"attr": "tree.meets_abs1_size", "op": "==", "value": false},
+            {"any": [
+              {"attr": "tree.status", "op": "==", "value": "Ersatzpflanzung_im_Sinne_des_§6"},
+              {"attr": "tree.designated_by", "op": "==", "value": "Bebauungsplan"},
+              {"attr": "tree.designated_by", "op": "==", "value": "Darstellung_eines_Landschaftsplanes"}
+            ]}
+          ]
+        },
+        "then": {"tree.protected": true},
+        "external": [
+          {"kind": "map_or_plan", "ref": "Bebauungsplan", "needed": "Whether the specific plan designates the tree for preservation"},
+          {"kind": "map_or_plan", "ref": "Landschaftsplan (Darstellungen)", "needed": "Whether the specific plan designates the tree for preservation"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B01", "BaumSchVO.R-B02", "BaumSchVO.R-B03"],
+      "open_issues": [
+        "Status comes from an external Bebauungsplan or Landschaftsplan; the link to plan-level rules is not defined in this ordinance",
+        "'das Maß des Absatzes 1' is read as the size thresholds of R-B01 to R-B03",
+        "The reference to § 6 (Ersatzpflanzungen) is internal; the conditions of § 6 are spread across several rows"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B64",
+      "register_id": "R-B64",
+      "clause": "§ 6 Abs. 4 S. 2",
+      "text_de": "Die Ersatzpflanzungen sind in handelsüblicher Baumschulware vorzunehmen.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "obligated_party": "compensation.obligated_person",
+        "action": "use_handelsübliche_Baumschulware",
+        "external": [
+          {"kind": "annex", "ref": "Anlage 1 Nr. 3", "needed": "The specification values that define 'handelsüblich' for each quality level"}
+        ]
+      },
+      "depends_on": ["BaumSchVO.R-B45"],
+      "open_issues": [
+        "The values of 'handelsüblich' are in Anlage 1 Nr. 3; the text does not define the term itself"
+      ],
+      "extensions": {}
+    },
+    {
+      "id": "BaumSchVO.R-B66",
+      "register_id": "R-B66",
+      "clause": "§ 7",
+      "text_de": "Für die Erfüllung der Verpflichtungen nach § 6 haftet auch der Rechtsnachfolger des Grundstückseigentümers oder Nutzungsberechtigten.",
+      "class": "Context-Dependent",
+      "status": "draft",
+      "logic": {
+        "type": "obligation",
+        "obligated_party": "Rechtsnachfolger_des_Grundstückseigentümers_oder_Nutzungsberechtigten",
+        "action": "liability_for_obligations_under_§6",
+        "external": [
+          {"kind": "external_law", "ref": "rules on legal succession (outside this ordinance)", "needed": "Whether a person qualifies as Rechtsnachfolger under the applicable law"}
+        ]
+      },
+      "depends_on": [],
+      "open_issues": [
+        "Legal succession is decided by other law; the ordinance does not define who is a Rechtsnachfolger",
+        "The text refers to the obligations of § 6 as a whole, not to a single clause"
+      ],
+      "extensions": {}
+    }
+  ]
+}
