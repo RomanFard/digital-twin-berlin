@@ -337,11 +337,16 @@ export default function CesiumView({
         if (cancelled || current !== "district") return;
         const collection = new PointPrimitiveCollection();
         for (const f of features) {
+          const protectColor =
+            f.p === "P" ? "#2e9e5b" :
+            f.p === "N" ? "#d94a3a" :
+            f.p === "U" ? "#c9a227" :
+            "#27ae60";
           const t = {
             feature_id: (f.k === "t" ? "tree:" : "street_tree:") + f.i,
             type_code: "tree",
             icon: "",
-            color: "#27ae60",
+            color: protectColor,
             lon: f.c[0],
             lat: f.c[1],
             last_updated: null,
@@ -640,7 +645,17 @@ export default function CesiumView({
             {String(tree.attributes.strname ?? "")} {String(tree.attributes.hausnr ?? "")}
           </div>
           {tree._p && tree._r ? (
-            <div style={{ marginTop: 6, fontWeight: 600 }}>
+            <div
+              style={{
+                marginTop: 6,
+                fontWeight: 600,
+                color:
+                  tree._p === "P" ? "#2e9e5b" :
+                  tree._p === "N" ? "#d94a3a" :
+                  tree._p === "U" ? "#c9a227" :
+                  "#0b3d6e",
+              }}
+            >
               {PROTECTION_LABELS[String(tree._p)]?.[lang] ?? String(tree._p)}
               <span style={{ display: "block", fontWeight: 400, fontSize: 11 }}>
                 {REASON_TEXTS[String(tree._r)]?.[lang] ?? String(tree._r)}

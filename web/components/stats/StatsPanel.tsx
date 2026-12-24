@@ -15,11 +15,20 @@ type Stats = {
   }>;
 };
 
+type DistrictStats = {
+  gem: string;
+  namgem: string;
+  total: number;
+  by_label: { protected: number; not_protected: number; unclear: number };
+};
+
 const COLORS = { protected: "#2e9e5b", not_protected: "#d94a3a", unclear: "#c9a227" };
 
 export default function StatsPanel() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [error, setError] = useState(false);
+  const [selectedGem, setSelectedGem] = useState<string>("all");
+  const [district, setDistrict] = useState<DistrictStats | null>(null);
 
   useEffect(() => {
     fetch("/data/stats/all.stats.json")
@@ -27,6 +36,17 @@ export default function StatsPanel() {
       .then(setStats)
       .catch(() => setError(true));
   }, []);
+
+  useEffect(() => {
+    if (selectedGem === "all") {
+      setDistrict(null);
+      return;
+    }
+    fetch(`/data/stats/${selectedGem}.stats.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(setDistrict)
+      .catch(() => setDistrict(null));
+  }, [selectedGem]);
 
   if (error) return <p className="text-xs">Stats not available.</p>;
   if (!stats) return <p className="text-xs">Loading stats...</p>;
@@ -46,14 +66,45 @@ export default function StatsPanel() {
 
   const pct = (v: number) => ((v / stats.total) * 100).toFixed(1);
 
+  const current = selectedGem === "all" || !district
+    ? {
+        name: "Berlin",
+        total: stats.total,
+        by_label: stats.by_label,
+      }
+    : {
+        name: district.namgem,
+        total: district.total,
+        by_label: district.by_label,
+      };
+
+  const currentPie = [
+    { name: "Protected", value: current.by_label.protected },
+    { name: "Not protected", value: current.by_label.not_protected },
+    { name: "Unclear", value: current.by_label.unclear },
+  ];
+
+  const pctOf = (v: number, t: number) => ((v / t) * 100).toFixed(1);
+
   return (
     <div className="space-y-4 text-xs">
+      <select
+        value={selectedGem}
+        onChange={(e) => setSelectedGem(e.target.value)}
+        className="w-full rounded border border-line bg-panel px-2 py-1 text-xs"
+      >
+        <option value="all">All Berlin</option>
+        {Object.entries(stats.by_bezirk).map(([gem, b]) => (
+          <option key={gem} value={gem}>{b.namgem}</option>
+        ))}
+      </select>
+
       <div>
-        <h3 className="mb-2 font-semibold text-text">Berlin total: {stats.total.toLocaleString()}</h3>
+        <h3 className="mb-2 font-semibold text-text">{current.name}: {current.total.toLocaleString()}</h3>
         <ResponsiveContainer width="100%" height={220}>
           <PieChart>
-            <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
-              {pieData.map((_, i) => (
+            <Pie data={currentPie} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={80} label>
+              {currentPie.map((_, i) => (
                 <Cell key={i} fill={[COLORS.protected, COLORS.not_protected, COLORS.unclear][i]} />
               ))}
             </Pie>
@@ -61,9 +112,9 @@ export default function StatsPanel() {
           </PieChart>
         </ResponsiveContainer>
         <div className="mt-1 space-y-0.5">
-          <div>Protected: {stats.by_label.protected.toLocaleString()} ({pct(stats.by_label.protected)}%)</div>
-          <div>Not protected: {stats.by_label.not_protected.toLocaleString()} ({pct(stats.by_label.not_protected)}%)</div>
-          <div>Unclear: {stats.by_label.unclear.toLocaleString()} ({pct(stats.by_label.unclear)}%)</div>
+          <div>Protected: {current.by_label.protected.toLocaleString()} ({pctOf(current.by_label.protected, current.total)}%)</div>
+          <div>Not protected: {current.by_label.not_protected.toLocaleString()} ({pctOf(current.by_label.not_protected, current.total)}%)</div>
+          <div>Unclear: {current.by_label.unclear.toLocaleString()} ({pctOf(current.by_label.unclear, current.total)}%)</div>
         </div>
       </div>
 
