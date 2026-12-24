@@ -11,15 +11,16 @@ Digital Twin Berlin: سامانه دوقلوی دیجیتال درختان شه�
 - دیتابیس ابری: Neon (PostgreSQL) — `neondb`
 - دامنه Production: `https://digital-twin-berlin.vercel.app`
 - Deploy: Vercel (Services: frontend + backend در یک پروژه)
+
 ## ۲. ساختار پوشه‌ها
-- `core/` — کد مشترک (config, database)
-- `analyses/` — تحلیل‌ها (protection, encroachment, root_risk)
+- `api/core/` — کد مشترک بک‌اند (config, database)
+- `api/analyses/` — تحلیل‌ها (protection, encroachment, root_risk)
 - `laws/` — کتابخانه قوانین (raw + rules: berlin, vancouver)
 - `data_pipeline/` — دانلود و آماده‌سازی داده
 - `database/migrations/` — مایگریشن‌ها
 - `api/` — بک‌اند FastAPI (فقط endpointها)
-- `web/` — فرانت Next.js (Root Directory در Vercel = ریشه مخزن)
-- `eval/` — ارزیابی RAG (golden_v2.json, results_v2_*.csv)
+- `web/` — فرانت Next.js (Root Directory در Vercel = `web/`)
+- `eval/` — ارزیابی RAG
 - `scripts/` — اسکریپت‌های ارزیابی
 - `law_library/` — مخزن جدا و ایگنور (تاریخچه git مستقل)
 

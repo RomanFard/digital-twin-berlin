@@ -19,11 +19,13 @@
 ## مرحله فعلی مهاجرت
 - [x] هماهنگ‌سازی `law_library` با GitHub (push شد)
 - [x] ساخت پوشه‌ها و READMEها
-- [ ] انتقال `core/` (config, database)
-- [ ] انتقال `database/migrations`
-- [ ] انتقال `laws/`
-- [ ] انتقال منطق خالص به `analyses/`
-- [ ] افزودن `analyses/root_risk/`
+- [x] انتقال `core/` به `api/core/` (برای Vercel)
+- [x] انتقال `analyses/` به `api/analyses/` (برای Vercel)
+- [x] انتقال `database/migrations`
+- [x] انتقال `laws/`
+- [x] اصلاح `vercel.json` و `sys.path`
+- [ ] merge به `main` (deploy Production)
+- [ ] افزودن `root_risk` و سناریوها
 
 ## نکات ثابت
 - `verdict` فقط از `encroachment_m`
