@@ -5,24 +5,23 @@
 ## ۱. پروژه چیست
 Digital Twin Berlin: سامانه دوقلوی دیجیتال درختان شهری برلین.
 - بک‌اند: FastAPI + PostgreSQL/PostGIS + pgvector + Groq (RAG)
-- فرانت: Next.js + React + Cesium + Resium + next-intl (de/en/fa)
+- فرانت: Next.js + React + Cesium + Resium + next-intl (de/en) + recharts
 - قوانین: BaumSchVO Berlin + DIN 18920
-- داده: WAF درختان خیابانی برلین + CityGML LoD2 ساختمان‌ها
+- ابزار Shade Priority: `/[locale]/shade-priority` (بخش ۷)
+- داده: WFS درختان خیابانی برلین + CityGML LoD2 ساختمان‌ها
 - دیتابیس ابری: Neon (PostgreSQL) — `neondb`
 - دامنه Production: `https://digital-twin-berlin.vercel.app`
 - Deploy: Vercel (Services: frontend + backend در یک پروژه)
 
 ## ۲. ساختار پوشه‌ها
-- `api/core/` — کد مشترک بک‌اند (config, database)
-- `api/analyses/` — تحلیل‌ها (protection, encroachment, root_risk)
-- `laws/` — کتابخانه قوانین (raw + rules: berlin, vancouver)
+- `api/` — بک‌اند FastAPI
+- `web/` — فرانت Next.js (Root Directory در Vercel = ریشه مخزن)
 - `data_pipeline/` — دانلود و آماده‌سازی داده
-- `database/migrations/` — مایگریشن‌ها
-- `api/` — بک‌اند FastAPI (فقط endpointها)
-- `web/` — فرانت Next.js (Root Directory در Vercel = `web/`)
-- `eval/` — ارزیابی RAG
+- `law_library/` — کتابخانه قوانین BaumSchVO
+- `eval/` — ارزیابی RAG (golden_v2.json, results_v2_*.csv)
 - `scripts/` — اسکریپت‌های ارزیابی
-- `law_library/` — مخزن جدا و ایگنور (تاریخچه git مستقل)
+- `db/` — مایگریشن‌ها
+- نکته: `law_library/` مخزن گیت جداگانه است و در `.gitignore` این پروژه قرار دارد
 
 ## ۳. پایگاه‌داده (Neon: neondb، PostGIS + pgvector)
 جداول منتقل‌شده به Neon:
@@ -57,7 +56,7 @@ SRID ذخیره: 25833 (UTM 33N). خروجی API: 4326.
 - خروجی: `likely_protected` / `likely_not_protected` / `unclear` + `reason` + `caveat`
 
 ## ۶. منطق تخلف و RAG (routes_rules.py)
-- `radius_m = kronedurch/2 + 1.5`
+- `radius_m = kronedurch/2 + 1.5` (در بک‌اند؛ روی نقشه دایره رسم نمی‌شود)
 - `distance_m` = فاصله تا نزدیک‌ترین ساختمان (`ST_Distance` + `LATERAL ... ORDER BY geom <-> t.geom LIMIT 1`)
 - `is_inside` = `ST_Contains(b.geom, t.geom)`
 - `encroachment_m = max(0, radius_m - distance_m)`
@@ -72,22 +71,47 @@ SRID ذخیره: 25833 (UTM 33N). خروجی API: 4326.
 - `PROMPT_TEMPLATE` الزام: ذکر `DIN 18920` + شماره بند، حداکثر 60 کلمه
 
 ## ۷. فرانت‌اند
-- `web/src/app/page.tsx` → `SiteHeader` + `HomeClient`
-- `HomeClient`: state `selected`, `tab`, `cardOpen`, `districts`؛ CustomEvent `districts-state/select/back`
+- `web/app/[locale]/page.tsx` → `SiteHeader` + `HomeClient` (پوشه‌ی `src` وجود ندارد)
+- `HomeClient`: state `selected`, `tab` (districts/trees/stats), `cardOpen`, `districts`؛ CustomEvent `districts-state/select/back`
 - `MapLoader` → dynamic `CesiumView` (ssr:false)
-- `CesiumView`: مراحل `globe → city → district`، WMS `truedop_2022`، `bezirke.geojson`، `loadTreesFromFile` از `/api/trees/{gem}` (gzip + DecompressionStream)، کلیک درخت → `setTree` + `onSelect`
+- `CesiumView`:
+  - مراحل `globe → city → district`
+  - WMS `truedop_2022`، `bezirke.geojson`
+  - `loadTreesFromFile` از `/api/trees/{gem}` (gzip + DecompressionStream)
+  - **رنگ‌بندی درختان بر اساس وضعیت حفاظت (`f.p`):** سبز `#2e9e5b` (P)، قرمز `#d94a3a` (N)، زرد `#c9a227` (U)
+  - کلیک درخت → `setTree` + `onSelect`؛ پنل شناور با رنگ وضعیت حفاظت
 - `FeatureDetails`: `ProtectionInfo` + `RootInfo` (دکمه `AI Analyze Root` → `POST /api/rules/explain`) + `SpeciesImage` (Wikipedia)
 - `RootInfo`: نمایش `Radius`, `Distance`, `Encroachment`, `explanation` و `Legal references (n)` جمع‌شو
+- `StatsPanel` (`web/components/stats/StatsPanel.tsx`):
+  - نمودار دایره‌ای (Pie) + میله‌ای (Bar) با `recharts`
+  - منوی کشویی انتخاب منطقه (`all` / `001`..`012`)
+  - خواندن `web/public/data/stats/all.stats.json` و `{gem}.stats.json`
 - `protection-codes.ts`: `PROTECTION_LABELS`, `REASON_TEXTS`, `CAVEAT` سه‌زبانه
 - `api/trees/[gem]/route.ts`: سرو `{gem}.json.gz.bin` با cache immutable
-- آدرس API در فرانت: نسبی (`/api/rules/explain`، `/api/protection`) — چون Vercel Services هم‌دامنه هستند
-- `nav-items.ts`: «Projects» لینک مستقیم به `/projects` (بدون منوی کشویی)
+- آدرس API در فرانت: نسبی (`/api/rules/explain`، `/api/protection`) — Vercel Services هم‌دامنه
+- `nav-items.ts`: لینک‌های منو به سایت اصلی `roman-fard.vercel.app` می‌روند (`siteHref`)
 - `favicon.ico` در `web/app/`، `logo.png` در `web/public/`
 - `sitemap.ts` و `robots.ts` در `web/app/` با دامنه `https://digital-twin-berlin.vercel.app`
 
+### ابزار Shade Priority (منتشرشده: 2026-12-28)
+- صفحه: `web/app/[locale]/shade-priority/page.tsx`
+- کلاینت: `web/components/shade/ShadePriorityClient.tsx` (نوار 0 تا 133، پیش‌فرض 44، سه روش، پنل کلیک)
+- نقشه: `web/components/map/ShadePriorityMap.tsx` (درختان موجود از `/api/trees/008`)
+- محاسبه: `web/lib/shade-priority.ts` (تابع `allocate`)
+- داده: `web/public/data/shade_priority_sides.geojson` (215 خط)
+- متن‌ها: بخش `shadePriority` در `web/messages/en.json` و `de.json`
+- لینک سربرگ در `SiteHeader.tsx`؛ دکمه‌های زبان در `LanguageSwitch.tsx` (در همان صفحه می‌ماند)
+- توکن Cesium: `web/components/map/cesium-base.ts` از `NEXT_PUBLIC_CESIUM_ION_TOKEN`
+- محدودیت‌ها: فقط سایه (21 ژوئن، 10 تا 16)، یک محله، مدل هندسی؛ امکان کاشت بررسی نشده؛ سود هر طرف خیابان جدا اندازه‌گیری شده
+- کد و داده: https://doi.org/10.5281/zenodo.25688726
+
 ## ۸. خط لوله داده
 - `download_strassenbaeume.py`: WFS `baumbestand:strassenbaeume` (~435k رکورد، چانک 50k با ogr2ogr)
-- `build_trees_per_bezirk.py`: فیلتر point-in-polygon → `web/public/data/trees/{gem}.json.gz` (فیلدهای کوتاه `i,k,c,a,p,r`)
+- `build_trees_per_bezirk.py`: فیلتر point-in-polygon → `web/public/data/trees/{gem}.json.gz` + `web/public/data/stats/{gem}.stats.json`
+  - فیلدهای کوتاه درخت: `i,k,c,a,p,r` (p = P/N/U، r = کد دلیل)
+  - آمار هر منطقه: `{gem, namgem, total, by_label: {protected, not_protected, unclear}, by_reason, unmatched}`
+- `build_all_stats.py`: جمع‌بندی `{gem}.stats.json` → `web/public/data/stats/all.stats.json` (کل برلین + by_bezirk)
+- توجه: `/api/trees` فایل `{gem}.json.gz.bin` را می‌خواند، نه `{gem}.json.gz`؛ بعد از ساخت دوباره‌ی داده این را بررسی کن
 - `lod2_to_geojson.py`: CityGML LoD2 → GeoJSON ساختمان‌ها (pyproj 25833→4326)
 
 ## ۹. کتابخانه قوانین
@@ -106,14 +130,14 @@ SRID ذخیره: 25833 (UTM 33N). خروجی API: 4326.
 
 ## ۱۱. اجرا و محیط
 - لوکال: `START_EVERYTHING.bat`, `run_api.bat` (پورت 8001), `start_dev.bat`
-- `python api/debug_server.py` از `.venv\Scripts\python.exe` (نه python سیستم)
+- `python api/debug_server.py` از `.venv\Scripts\python.exe`
 - Env لوکال: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PORT`, `GROQ_API_KEY`, `NEXT_PUBLIC_CESIUM_ION_TOKEN`
 - Env Vercel: همین‌ها + `UV_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu` + `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`
 - DB ابری: Neon (`ep-delicate-hall-bglmi6r6.c-9.eu-central-1.aws.neon.tech`، `neondb`، `neondb_owner`)
-- بک‌اند Neon: `sslmode="require"`، در محیط Serverless اتصال جدید در هر درخواست (بدون pool)
+- بک‌اند Neon: `sslmode="require"`، در محیط Serverless اتصال جدید در هر درخواست
 - `pg_dump`/`psql` از `C:\Program Files\QGIS 4.2.1\bin\`
-- Vercel: Root Directory = خالی (ریشه مخزن)؛ `vercel.json` در ریشه `code/`
-- Rewrites در `vercel.json`: `/api/trees/(.*)` → frontend، `/api/rules/(.*)` و `/api/protection/(.*)` → backend، `/api/(.*)` → backend، `/(.*)` → frontend
+- Vercel: Root Directory = خالی؛ `vercel.json` در ریشه `code/`
+- Rewrites: `/api/trees/(.*)` → frontend، `/api/rules/(.*)` و `/api/protection/(.*)` → backend، `/api/(.*)` → backend، `/(.*)` → frontend
 - Deploy از branch `main`
 
 ## ۱۲. قواعد کار با AI
@@ -129,8 +153,10 @@ SRID ذخیره: 25833 (UTM 33N). خروجی API: 4326.
 - **`crown_diameter`**: اگر در DB نبود، از فرانت fallback شود
 - **فایل‌های بزرگ**: `dump*.sql` و `req.json` در `.gitignore`؛ commit نکن
 - **مسیرهای گیت**: `web/app/...` و `web/components/...` (بدون `src` در گیت)
-- **`sentence-transformers`**: در Vercel موقتاً غیرفعال (دانلود مدل از Hugging Face شکست می‌خورد)؛ RAG فعلاً بدون رتبه‌بندی معنایی کار می‌کند
+- **`sentence-transformers`**: در Vercel موقتاً غیرفعال؛ RAG فعلاً بدون رتبه‌بندی معنایی
 - **دامنه Production**: `https://digital-twin-berlin.vercel.app`
+- **رنگ درختان**: P سبز، N قرمز، U زرد
+- **StatsPanel**: `all.stats.json` برای کل، `{gem}.stats.json` برای منطقه
 
 ## ۱۳. تغییرات اخیر (خلاصه)
 - انتقال دیتابیس به Neon (جداول لازم)
@@ -143,7 +169,14 @@ SRID ذخیره: 25833 (UTM 33N). خروجی API: 4326.
 - `nav-items.ts`: Projects لینک مستقیم
 - `favicon.ico` جدید + `logo.png`
 - `sitemap.ts` + `robots.ts` با دامنه Production
+- `build_trees_per_bezirk.py`: افزودن `{gem}.stats.json`
+- `build_all_stats.py`: ساخت `all.stats.json` (کل برلین + by_bezirk)
+- `recharts` نصب شد
+- `StatsPanel` با نمودار Pie + Bar و منوی انتخاب منطقه
+- `HomeClient`: تب سوم `stats`
+- `CesiumView`: رنگ‌بندی درختان بر اساس `f.p` (P/N/U)
 - `AI_CONTEXT.md` به‌روز شد
+- 2026-12-28: افزودن Shade Priority، لینک سربرگ و اصلاح تغییر زبان
 
 ## ۱۴. دستورات مفید
 ```powershell
@@ -153,6 +186,10 @@ curl.exe -X POST http://127.0.0.1:8001/api/rules/explain -H "Content-Type: appli
 
 # اجرای سرور از venv
 .\.venv\Scripts\python.exe api\debug_server.py
+
+# ساخت آمار
+.\.venv\Scripts\python.exe data_pipeline\build_trees_per_bezirk.py <gem>
+.\.venv\Scripts\python.exe data_pipeline\build_all_stats.py
 
 # git
 git status
