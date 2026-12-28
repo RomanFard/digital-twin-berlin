@@ -31,6 +31,8 @@
     "viewAll": "View all {name}"
   },
   "shadePriority": {
+    "navLabel": "Shade Priority",
+    "navShort": "Shade",
     "title": "Shade Priority: Schillerkiez",
     "loadError": "The shade data could not be loaded. Reload the page.",
     "treeCount": "Number of new trees",

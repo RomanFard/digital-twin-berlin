@@ -31,6 +31,8 @@
     "viewAll": "Alle ansehen: {name}"
   },
   "shadePriority": {
+    "navLabel": "Schattenpriorität",
+    "navShort": "Schatten",
     "title": "Schattenpriorität: Schillerkiez",
     "loadError": "Die Schattendaten konnten nicht geladen werden. Bitte die Seite neu laden.",
     "treeCount": "Anzahl neuer Bäume",

@@ -9,14 +9,21 @@ import ShareMenu from "./ShareMenu";
 export default async function SiteHeader() {
   const locale = await getLocale();
   const t = await getTranslations("Metadata");
+  const shade = await getTranslations("shadePriority");
 
   return (
     <header className="relative shrink-0 border-b border-header-border bg-header-bg text-header-fg">
       <h1 className="sr-only">{t("title")}</h1>
       <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-4 lg:h-[76px] lg:px-8">
-        <div className="flex items-center">
+        <div className="flex items-center gap-2">
           <MobileMenu />
           <DesktopNav />
+          <Link
+            href="/shade-priority"
+            className="border border-header-border px-2 py-1 text-[12px] font-semibold lg:hidden"
+          >
+            {shade("navShort")}
+          </Link>
         </div>
 
         <a
@@ -31,6 +38,12 @@ export default async function SiteHeader() {
         </a>
 
         <div className="flex items-center justify-end gap-3">
+          <Link
+            href="/shade-priority"
+            className="hidden border border-header-border px-3 py-1.5 text-[13px] font-semibold transition hover:bg-black/5 lg:block"
+          >
+            {shade("navLabel")}
+          </Link>
           <div
             role="group"
             aria-label="Language"
