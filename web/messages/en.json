@@ -29,5 +29,34 @@
     "fekrkade": "Fekrkade Hamedan",
     "generator": "Gas-Powered Generator",
     "viewAll": "View all {name}"
+  },
+  "shadePriority": {
+    "title": "Shade Priority: Schillerkiez",
+    "loadError": "The shade data could not be loaded. Reload the page.",
+    "treeCount": "Number of new trees",
+    "compareTitle": "Added shade by method",
+    "methods": {
+      "ranked": "Ranked by shade gain",
+      "simple": "Simple orientation rule",
+      "random": "Random order (average)"
+    },
+    "pickHint": "Click a street side on the map to see its values.",
+    "street": "Street",
+    "side": "Side",
+    "sides": {
+      "N": "North",
+      "S": "South",
+      "E": "East",
+      "W": "West"
+    },
+    "allocated": "Trees allocated / possible",
+    "gain": "Shade per new tree",
+    "legend": {
+      "selected": "Selected",
+      "partial": "Partly filled",
+      "other": "Not selected",
+      "trees": "Existing trees"
+    },
+    "disclaimer": "Research prototype, not a planting instruction. Shade only (21 June, 10:00–16:00), one neighbourhood, geometric model. Planting feasibility was not checked. Gains are measured separately per street side."
   }
 }

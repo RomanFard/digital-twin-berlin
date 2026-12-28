@@ -29,5 +29,34 @@
     "fekrkade": "Fekrkade Hamedan",
     "generator": "Gasbetriebener Generator",
     "viewAll": "Alle ansehen: {name}"
+  },
+  "shadePriority": {
+    "title": "Schattenpriorität: Schillerkiez",
+    "loadError": "Die Schattendaten konnten nicht geladen werden. Bitte die Seite neu laden.",
+    "treeCount": "Anzahl neuer Bäume",
+    "compareTitle": "Zusätzlicher Schatten je Methode",
+    "methods": {
+      "ranked": "Rangfolge nach Schattengewinn",
+      "simple": "Einfache Ausrichtungsregel",
+      "random": "Zufällige Reihenfolge (Mittelwert)"
+    },
+    "pickHint": "Klicken Sie auf eine Straßenseite in der Karte, um die Werte zu sehen.",
+    "street": "Straße",
+    "side": "Seite",
+    "sides": {
+      "N": "Nord",
+      "S": "Süd",
+      "E": "Ost",
+      "W": "West"
+    },
+    "allocated": "Zugeteilte / mögliche Bäume",
+    "gain": "Schatten je neuem Baum",
+    "legend": {
+      "selected": "Ausgewählt",
+      "partial": "Teilweise belegt",
+      "other": "Nicht ausgewählt",
+      "trees": "Vorhandene Bäume"
+    },
+    "disclaimer": "Forschungsprototyp, keine Pflanzanweisung. Nur Schatten (21. Juni, 10:00–16:00 Uhr), ein Quartier, geometrisches Modell. Die Pflanzbarkeit wurde nicht geprüft. Die Gewinne werden für jede Straßenseite einzeln gemessen."
   }
 }
