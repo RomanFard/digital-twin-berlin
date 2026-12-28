@@ -1,10 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { siteHref } from "./nav-items";
 import DesktopNav from "./DesktopNav";
 import MobileMenu from "./MobileMenu";
 import ShareMenu from "./ShareMenu";
+import LanguageSwitch from "./LanguageSwitch";
 
 export default async function SiteHeader() {
   const locale = await getLocale();
@@ -44,28 +44,7 @@ export default async function SiteHeader() {
           >
             {shade("navLabel")}
           </Link>
-          <div
-            role="group"
-            aria-label="Language"
-            className="flex items-center gap-1 text-[13px] font-semibold"
-          >
-            {routing.locales.map((l) => (
-              <Link
-                key={l}
-                href="/"
-                locale={l}
-                aria-current={l === locale ? "true" : undefined}
-                className={
-                  "px-2 py-1 transition " +
-                  (l === locale
-                    ? "text-header-fg underline underline-offset-4"
-                    : "text-header-muted hover:text-header-fg")
-                }
-              >
-                {l.toUpperCase()}
-              </Link>
-            ))}
-          </div>
+          <LanguageSwitch />
           <div className="hidden lg:block">
             <ShareMenu />
           </div>
